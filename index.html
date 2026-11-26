@@ -68,9 +68,10 @@ main{max-width:720px;margin:0 auto;padding:14px 12px 112px}
 .tile.sel{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
 
 #search{display:block;width:100%;margin-top:12px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;-webkit-appearance:none;appearance:none}
-.frow{display:flex;align-items:center;gap:8px;margin-top:10px}
+.frow{display:flex;align-items:flex-start;gap:8px;margin-top:10px}
+.frow .flbl{margin-top:2px}
 .flbl{flex:none;border:0;background:none;padding:6px 0;font-size:12px;color:var(--link);white-space:nowrap}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px;white-space:nowrap}
 .chip.sel{background:var(--chip-sel);color:var(--chip-sel-ink);border-color:var(--chip-sel)}
@@ -580,7 +581,7 @@ function optRow(items, cur, onPick) {
 }
 function groupPicker(cur) {
   let g = cur || "";
-  const chips = cfg.groups;
+  const chips = allGroups().filter(x => x !== "TRIAL");
   const custom = el("input", { class: "inp ltr", dir: "ltr", maxlength: "20", placeholder: "أو اكتب فئة جديدة", autocomplete: "off" });
   if (g && !chips.includes(g)) custom.value = g;
   const row = optRow(chips.map(x => [x, x]), custom.value ? null : g, v => { g = v; custom.value = ""; });
@@ -816,7 +817,7 @@ function delButton(precheck, action, setErr) {
 function settingsSheet() {
   openSheet("الإعدادات",
     rulesWarn(),
-    el("button", { class: "rowbtn", type: "button", "data-go": "groups", onclick: groupsSheet }, el("span", {}, "الفئات"), el("i", {}, `${cfg.groups.length} ‹`)),
+    el("button", { class: "rowbtn", type: "button", "data-go": "groups", onclick: groupsSheet }, el("span", {}, "الفئات"), el("i", {}, `${allGroups().length} ‹`)),
     el("button", { class: "rowbtn", type: "button", "data-go": "plans", onclick: plansSheet }, el("span", {}, "الباقات"), el("i", {}, `${cfg.plans.length} ‹`)),
     infoRows([["الحساب", auth.currentUser?.email || ""], ["عدد الأكواد", String(rows.length)]]),
     el("div", { class: "sbtns" }, cancelBtn("إغلاق"), el("button", { class: "btn danger", type: "button", id: "logoutBtn", onclick: () => signOut(auth) }, "تسجيل الخروج")));
@@ -827,11 +828,12 @@ function groupsSheet() {
   const list = el("div", { class: "mlist" });
   const used = g => rows.filter(r => r.group === g).length;
   function paint() {
-    list.replaceChildren(...cfg.groups.map(g => el("div", { class: "mrow", "data-g": g },
+    const gs = allGroups();
+    list.replaceChildren(...gs.map(g => el("div", { class: "mrow", "data-g": g },
       el("div", { class: "minfo" }, el("bdi", { class: "mname" }, g), el("span", { class: "msub" }, codesTxt(used(g)))),
       delButton(() => (used(g) ? `ما يمكن حذف ${g} لأن عليها ${codesTxt(used(g))}. غيّر فئتهم من «تعديل» أولاً.` : null),
         async () => { await saveCfg({ ...cfg, groups: cfg.groups.filter(x => x !== g) }, "تم حذف الفئة"); paint(); }, setErr))));
-    if (!cfg.groups.length) list.append(el("div", { class: "note" }, "لا توجد فئات."));
+    if (!gs.length) list.append(el("div", { class: "note" }, "لا توجد فئات."));
   }
   const inp = el("input", { class: "inp ltr", dir: "ltr", maxlength: "20", placeholder: "اسم الفئة الجديدة", autocomplete: "off" });
   const add = el("button", { class: "btn teal", type: "button" }, "إضافة");
@@ -839,7 +841,7 @@ function groupsSheet() {
     setErr("");
     const g = normGroup(inp.value);
     if (!g) { setErr("اكتب اسم الفئة."); return; }
-    if (cfg.groups.includes(g)) { setErr("هذه الفئة موجودة."); return; }
+    if (allGroups().includes(g)) { setErr("هذه الفئة موجودة."); return; }
     busy(add, true);
     if (await saveCfg({ ...cfg, groups: [...cfg.groups, g] }, "تمت إضافة الفئة ✓")) { inp.value = ""; paint(); }
     busy(add, false);
