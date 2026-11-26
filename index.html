@@ -17,7 +17,7 @@
   --shadow:0 1px 2px rgba(15,27,45,.05),0 4px 14px rgba(15,27,45,.05);
   --on:#15803d;--on-bg:#dcfce7;--soon:#c2410c;--soon-bg:#ffedd5;--exp:#dc2626;--exp-bg:#fee2e2;
   --off:#475569;--off-bg:#e2e8f0;--perm:#7c3aed;--perm-bg:#ede9fe;
-  --year:#0f766e;--year-bg:#ccfbf1;--half:#1d4ed8;--half-bg:#dbeafe;--trial:#a16207;--trial-bg:#fef3c7;
+  --year:#0f766e;--year-bg:#ccfbf1;--half:#1d4ed8;--half-bg:#dbeafe;--trial:#a16207;--trial-bg:#fef3c7;--pink:#be185d;--pink-bg:#fce7f3;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0a1220;--card:#111c2e;--soft:#17253b;--ink:#e7eef7;--mute:#97a6ba;--line:#24354f;
@@ -25,7 +25,7 @@
   --shadow:none;
   --on:#4ade80;--on-bg:rgba(74,222,128,.13);--soon:#fb923c;--soon-bg:rgba(251,146,60,.15);--exp:#f87171;--exp-bg:rgba(248,113,113,.15);
   --off:#a8b5c6;--off-bg:rgba(168,181,198,.15);--perm:#c4b5fd;--perm-bg:rgba(196,181,253,.15);
-  --year:#5eead4;--year-bg:rgba(94,234,212,.13);--half:#93c5fd;--half-bg:rgba(147,197,253,.14);--trial:#fcd34d;--trial-bg:rgba(252,211,77,.13);
+  --year:#5eead4;--year-bg:rgba(94,234,212,.13);--half:#93c5fd;--half-bg:rgba(147,197,253,.14);--trial:#fcd34d;--trial-bg:rgba(252,211,77,.13);--pink:#f9a8d4;--pink-bg:rgba(249,168,212,.14);
 }}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -69,7 +69,7 @@ main{max-width:720px;margin:0 auto;padding:14px 12px 112px}
 
 #search{display:block;width:100%;margin-top:12px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;-webkit-appearance:none;appearance:none}
 .frow{display:flex;align-items:center;gap:8px;margin-top:10px}
-.flbl{flex:none;width:36px;font-size:12px;color:var(--mute)}
+.flbl{flex:none;border:0;background:none;padding:6px 0;font-size:12px;color:var(--link);white-space:nowrap}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px;white-space:nowrap}
@@ -93,8 +93,8 @@ main{max-width:720px;margin:0 auto;padding:14px 12px 112px}
 .nm{font-weight:650}
 .tag{font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 7px;white-space:nowrap}
 .tag.g{background:var(--soft);color:var(--mute);direction:ltr;unicode-bidi:isolate}
-.p-YEAR{color:var(--year);background:var(--year-bg)}.p-HALF{color:var(--half);background:var(--half-bg)}.p-TRIAL{color:var(--trial);background:var(--trial-bg)}
-.tag.p-NONE{color:var(--mute);border:1px dashed var(--line)}
+.pc0{color:var(--year);background:var(--year-bg)}.pc1{color:var(--half);background:var(--half-bg)}.pc2{color:var(--trial);background:var(--trial-bg)}.pc3{color:var(--perm);background:var(--perm-bg)}.pc4{color:var(--pink);background:var(--pink-bg)}.pc5{color:var(--off);background:var(--off-bg)}
+.tag.pn{color:var(--mute);border:1px dashed var(--line)}
 .ct{display:inline-block;margin-top:4px;color:var(--link);font-size:13px;direction:ltr;unicode-bidi:isolate}
 a.ct{text-decoration:underline}
 .c-line{font-size:13px;color:var(--mute);margin-top:4px}
@@ -121,6 +121,26 @@ a.ct{text-decoration:underline}
 .opts+.inp,.opts+.note+.inp{margin-top:8px}
 .preview{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:14px;font-size:14px;line-height:1.75;white-space:pre-line}
 .info{white-space:normal}
+.warnbox{background:var(--soon-bg);color:var(--soon);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.7;margin-top:8px}
+.rowbtn{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;font-weight:600;font-size:15px;text-align:start}
+.rowbtn i{font-style:normal;color:var(--mute);font-weight:500;font-size:13px}
+.mlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.mrow{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:8px 10px}
+.minfo{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.mname{font-weight:650}
+.msub{font-size:12px;color:var(--mute)}
+.mbtn{flex:none;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 10px;font-size:12.5px;min-height:36px}
+.mbtn.del{color:var(--exp)}
+.mbtn.armed{background:#dc2626;color:#fff;border-color:#dc2626}
+.addrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.addrow>.inp{flex:1 1 140px;width:auto}
+.addrow>.btn{flex:none}
+.inp.num{flex:0 0 96px!important;text-align:center}
+.dchip{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--chip)}
+.dchip button{border:0;background:transparent;padding:6px 11px;font-size:13px;min-height:34px}
+.dchip.def{border-color:var(--teal)}
+.dchip.def .dl{color:var(--teal);font-weight:700}
+.dchip .dx{color:var(--exp);border-inline-start:1px solid var(--line);padding:6px 10px}
 .info span{color:var(--mute)}
 .note{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.6}
 .err{color:var(--exp);font-size:13.5px;margin-top:8px;min-height:1.2em}
@@ -135,7 +155,7 @@ a.ct{text-decoration:underline}
 <header class="hdr">
   <div class="brand"><span>Salvus<b>Dose</b></span><small id="who">إدارة الأكواد</small></div>
   <button class="hbtn" id="reloadBtn" hidden>تحديث</button>
-  <button class="hbtn" id="outBtn" hidden>خروج</button>
+  <button class="hbtn" id="setBtn" hidden>الإعدادات</button>
 </header>
 
 <main>
@@ -158,8 +178,8 @@ a.ct{text-decoration:underline}
   <section id="vApp" hidden>
     <div class="tiles" id="tiles"></div>
     <input id="search" type="search" placeholder="ابحث بالكود أو الاسم أو المعرّف" autocomplete="off" enterkeyhint="search">
-    <div class="frow"><span class="flbl">الفئة</span><div class="chips" id="gChips"></div></div>
-    <div class="frow"><span class="flbl">النوع</span><div class="chips" id="pChips"></div></div>
+    <div class="frow"><button class="flbl" id="gEdit" type="button">الفئة ✎</button><div class="chips" id="gChips"></div></div>
+    <div class="frow"><button class="flbl" id="pEdit" type="button">الباقة ✎</button><div class="chips" id="pChips"></div></div>
     <div class="bar"><span id="countLbl"></span><div class="seg" id="sortSeg"></div></div>
     <div id="list"></div>
   </section>
@@ -184,25 +204,26 @@ const FIREBASE = {
 };
 const DB_ID = "ai-studio-dosekonpediatric-8407c5c2-c06d-44f4-87ea-8605ec99f51a";
 const COL = "codes";
+const CFG_COL = "panel", CFG_DOC = "settings";   // groups + plans live here, never inside "codes"
 const SITE = "https://salvusdose.com";
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 chars, no I O 0 1 (same as the server)
-const GROUPS = ["ME", "FARMAKON", "HISHAM"];
-const PLAN_KEYS = ["YEAR", "HALF", "TRIAL"];
-const PLANS = {
-  YEAR:  { label: "سنوي",     durs: ["12m"],                   def: "12m" },
-  HALF:  { label: "نصف سنوي", durs: ["6m", "7m"],              def: "6m" },
-  TRIAL: { label: "تجربة",    durs: ["1d", "3d", "7d", "1m"],  def: "1d" }
-};
-const DURS = {
-  "1d": { label: "يوم", days: 1 }, "3d": { label: "3 أيام", days: 3 }, "7d": { label: "أسبوع", days: 7 },
-  "1m": { label: "شهر", months: 1 }, "6m": { label: "6 أشهر", months: 6 }, "7m": { label: "7 أشهر", months: 7 },
-  "12m": { label: "سنة", months: 12 }, "custom": { label: "تاريخ محدد" }
+const DEFAULT_CFG = {
+  groups: ["ME", "FARMAKON", "HISHAM"],
+  plans: [
+    { id: "YEAR",  label: "سنوي",     durs: [{ n: 12, u: "m" }] },
+    { id: "HALF",  label: "نصف سنوي", durs: [{ n: 6, u: "m" }, { n: 7, u: "m" }] },
+    { id: "TRIAL", label: "تجربة",    durs: [{ n: 1, u: "d" }, { n: 3, u: "d" }, { n: 7, u: "d" }, { n: 1, u: "m" }] }
+  ]
 };
 const OFF = 3 * 3600e3;          // Baghdad = UTC+3 all year
 const DAY = 86400e3;
 const SOON = 3 * DAY;            // "ينتهي قريباً" window
 
 /* ===== pure helpers ===== */
+const clone = o => JSON.parse(JSON.stringify(o));
+// Arabic-Indic and Persian digits -> 0-9 (Arabic keyboards type these)
+const normDigits = s => String(s ?? "").replace(/[٠-٩]/g, c => c.charCodeAt(0) - 0x0660).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 0x06F0);
+const normGroup = s => normDigits(s).trim().replace(/\s+/g, " ").toUpperCase().slice(0, 20);
 function genCode() {
   const b = new Uint8Array(12);
   crypto.getRandomValues(b);
@@ -220,10 +241,18 @@ function addDur(baseMs, d) {
   w.setUTCDate(Math.min(day, dim));           // 31 Jan + 1 month = 28/29 Feb
   return w.getTime() - OFF;
 }
+const durSpec = d => (d.u === "d" ? { days: d.n } : { months: d.n });
+const durKey = d => `${d.n}${d.u}`;
 const p2 = n => String(n).padStart(2, "0");
 function toIso(ms) {
   const w = new Date(ms + OFF);
   return `${w.getUTCFullYear()}-${p2(w.getUTCMonth() + 1)}-${p2(w.getUTCDate())}T${p2(w.getUTCHours())}:${p2(w.getUTCMinutes())}:00+03:00`;
+}
+function toLocalInput(ms) { return toIso(ms).slice(0, 16); }                 // value for <input type=datetime-local>
+function localToMs(v) {                                                    // typed time = Baghdad time
+  if (!v) return null;
+  const t = new Date(String(v).slice(0, 16) + ":00+03:00").getTime();
+  return Number.isNaN(t) ? null : t;
 }
 function toMs(v) {
   if (v === null || v === undefined || v === "") return null;
@@ -252,6 +281,13 @@ function plural(n, one, two, few, many) {
   if (n >= 3 && n <= 10) return `${n} ${few}`;
   return `${n} ${many}`;
 }
+function durLabel(d) {
+  if (d.u === "d") return d.n === 7 ? "أسبوع" : plural(d.n, "يوم", "يومين", "أيام", "يوم");
+  if (d.n === 12) return "سنة";
+  if (d.n === 24) return "سنتين";
+  return plural(d.n, "شهر", "شهرين", "أشهر", "شهر");
+}
+const codesTxt = n => (n ? plural(n, "كود واحد", "كودان", "أكواد", "كود") : "لا توجد أكواد");
 function wall(ms) { return new Date(ms + OFF); }
 function fmtDate(ms) { const w = wall(ms); return `${p2(w.getUTCDate())}/${p2(w.getUTCMonth() + 1)}/${w.getUTCFullYear()}`; }
 function clock(ms, am, pm) { const w = wall(ms); const h = w.getUTCHours(); return `${h % 12 || 12}:${p2(w.getUTCMinutes())} ${h < 12 ? am : pm}`; }
@@ -267,7 +303,7 @@ function rel(ms, now) {
 }
 // @handle or t.me link -> Telegram; international or Iraqi mobile -> WhatsApp; anything else stays text
 function contactHref(v) {
-  const s = String(v || "").trim();
+  const s = normDigits(v).trim();
   let m = s.match(/^@([A-Za-z0-9_]{4,32})$/) || s.match(/^(?:https?:\/\/)?t\.me\/([A-Za-z0-9_]{4,32})\/?$/i);
   if (m) return "https://t.me/" + m[1];
   const d = s.replace(/[\s\-()]/g, "");
@@ -277,15 +313,49 @@ function contactHref(v) {
   if (m) return "https://wa.me/964" + m[1];
   return null;
 }
+// Settings from Firestore are cleaned before use; anything unreadable falls back to the defaults.
+function sanitizeCfg(raw) {
+  const out = { groups: [], plans: [] };
+  if (raw && Array.isArray(raw.groups)) {
+    for (const g of raw.groups) { const n = normGroup(g); if (n && !out.groups.includes(n) && out.groups.length < 50) out.groups.push(n); }
+  } else out.groups = clone(DEFAULT_CFG.groups);
+  if (raw && Array.isArray(raw.plans)) for (const p of raw.plans) {
+    if (!p || typeof p.id !== "string" || !/^[A-Za-z0-9_]{1,24}$/.test(p.id) || out.plans.some(x => x.id === p.id)) continue;
+    const label = String(p.label ?? "").trim().replace(/\s+/g, " ").slice(0, 30);
+    if (!label) continue;
+    const durs = [];
+    if (Array.isArray(p.durs)) for (const d of p.durs) {
+      const n = Math.round(Number(d?.n)), u = d?.u;
+      const okD = (u === "d" && n >= 1 && n <= 365) || (u === "m" && n >= 1 && n <= 36);
+      if (okD && !durs.some(x => x.n === n && x.u === u)) durs.push({ n, u });
+    }
+    if (durs.length) out.plans.push({ id: p.id, label, durs });
+  }
+  if (!out.plans.length) out.plans = clone(DEFAULT_CFG.plans);
+  return out;
+}
+
+/* ===== state ===== */
+let db, auth, rows = [];
+let cfg = clone(DEFAULT_CFG), cfgWritable = true;
+let fStatus = null, fGroup = "ALL", fPlan = "ALL", sortBy = "exp", openId = null;
+const ST = { on: ["مفعّل", "b-on"], soon: ["ينتهي قريباً", "b-soon"], exp: ["منتهي", "b-exp"], off: ["معطّل", "b-off"], perm: ["بلا انتهاء", "b-perm"] };
+const ORDER = { soon: 0, on: 1, perm: 2, exp: 3, off: 4 };
+const TILES = [["on", "مفعّل"], ["soon", "ينتهي قريباً"], ["exp", "منتهي"], ["off", "معطّل"]];
+const planOf = id => cfg.plans.find(p => p.id === id);
+const planKey = r => (planOf(r.plan) ? r.plan : "NONE");
+const planCls = id => { const i = cfg.plans.findIndex(p => p.id === id); return i < 0 ? "pn" : "pc" + (i % 6); };
+
 function msgFor(r) {
   const e = parseExp(r.expiresAt);
   const L = ["كود الدخول الخاص بيك:", r.id, "", `الرابط: ${SITE}`];
-  if (PLANS[r.plan]) L.push(`الاشتراك: ${PLANS[r.plan].label}`);
+  const p = planOf(r.plan);
+  if (p) L.push(`الاشتراك: ${p.label}`);
   if (e) L.push(`صالح لغاية: ${fmtLong(e)}`);
   L.push("الكود يشتغل على جهاز واحد 🌹");
   return L.join("\n");
 }
-window.__sd = { genCode, addDur, toIso, toMs, parseExp, statusOf, fmt, fmtLong, rel, plural, contactHref, msgFor };
+window.__sd = { genCode, addDur, toIso, toMs, parseExp, statusOf, fmt, fmtLong, rel, plural, contactHref, msgFor, durLabel, sanitizeCfg, normDigits, localToMs, toLocalInput };
 
 /* ===== ui helpers ===== */
 const $ = id => document.getElementById(id);
@@ -302,7 +372,7 @@ function el(tag, attrs = {}, ...kids) {
 }
 const field = (label, ...nodes) => el("div", { class: "fld" }, el("label", {}, label), ...nodes);
 let toastTimer;
-function toast(t) { const n = $("toast"); n.textContent = t; n.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => n.classList.remove("show"), 2200); }
+function toast(t) { const n = $("toast"); n.textContent = t; n.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => n.classList.remove("show"), 2400); }
 async function copy(t) {
   try { await navigator.clipboard.writeText(t); }
   catch { const a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
@@ -316,35 +386,36 @@ function errText(e) {
   return "حدث خطأ: " + (c || e?.message || e);
 }
 function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
-
-/* ===== state ===== */
-let db, auth, rows = [];
-let fStatus = null, fGroup = "ALL", fPlan = "ALL", sortBy = "exp", openId = null;
-const ST = { on: ["مفعّل", "b-on"], soon: ["ينتهي قريباً", "b-soon"], exp: ["منتهي", "b-exp"], off: ["معطّل", "b-off"], perm: ["بلا انتهاء", "b-perm"] };
-const ORDER = { soon: 0, on: 1, perm: 2, exp: 3, off: 4 };
-const TILES = [["on", "مفعّل"], ["soon", "ينتهي قريباً"], ["exp", "منتهي"], ["off", "معطّل"]];
+const rulesWarn = () => (cfgWritable ? null : el("div", { class: "warnbox" }, "⚠️ حفظ الفئات والباقات متوقف لأن قواعد الحماية في Firebase تحتاج تحديث. إدارة الأكواد تعمل عادي."));
 
 function show(v) {
   for (const id of ["vLoading", "vLogin", "vDenied", "vApp"]) $(id).hidden = id !== v;
   $("newBtn").hidden = v !== "vApp";
   $("reloadBtn").hidden = v !== "vApp";
-  $("outBtn").hidden = !(v === "vApp" || v === "vDenied");
+  $("setBtn").hidden = v !== "vApp";
 }
 
 /* ===== data ===== */
 async function load() {
   show("vLoading");
-  try {
-    const snap = await getDocs(collection(db, COL));
-    rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  const [cr, sr] = await Promise.allSettled([getDocs(collection(db, COL)), getDoc(doc(db, CFG_COL, CFG_DOC))]);
+  if (sr.status === "fulfilled") {
+    cfgWritable = true;
+    cfg = sr.value.exists() ? sanitizeCfg(sr.value.data()) : clone(DEFAULT_CFG);
+  } else if (String(sr.reason?.code || "").includes("permission-denied")) {
+    cfgWritable = false;                      // old rules: codes still work, settings use defaults
+  }
+  if (cr.status === "fulfilled") {
+    rows = cr.value.docs.map(d => ({ id: d.id, ...d.data() }));
     show("vApp");
     render();
-  } catch (e) {
-    if (String(e?.code || "").includes("permission-denied")) {
-      $("deniedMsg").textContent = `الحساب ${auth.currentUser?.email || ""} غير مسموح له بقراءة الأكواد.`;
-      show("vDenied");
-    } else { rows = []; show("vApp"); render(); toast(errText(e)); }
+    return;
   }
+  const e = cr.reason;
+  if (String(e?.code || "").includes("permission-denied")) {
+    $("deniedMsg").textContent = `الحساب ${auth.currentUser?.email || ""} غير مسموح له بقراءة الأكواد.`;
+    show("vDenied");
+  } else { rows = []; show("vApp"); render(); toast(errText(e)); }
 }
 async function patch(r, data, okMsg) {
   const upd = { ...data, updatedAt: new Date().toISOString() };
@@ -357,22 +428,38 @@ async function patch(r, data, okMsg) {
     return true;
   } catch (e) { toast(errText(e)); return false; }
 }
+async function saveCfg(next, okMsg) {
+  if (!cfgWritable) { toast("لازم تحدّث قواعد الحماية في Firebase أولاً."); return false; }
+  const clean = sanitizeCfg(next);
+  try {
+    await setDoc(doc(db, CFG_COL, CFG_DOC), { ...clean, updatedAt: new Date().toISOString() });
+    cfg = clean;
+    render();
+    if (okMsg) toast(okMsg);
+    return true;
+  } catch (e) {
+    if (String(e?.code || "").includes("permission-denied")) cfgWritable = false;
+    toast(errText(e));
+    return false;
+  }
+}
+// A group typed while making/editing a code is remembered for next time (quietly).
+function rememberGroup(g) { if (g && cfgWritable && !cfg.groups.includes(g)) saveCfg({ ...cfg, groups: [...cfg.groups, g] }); }
 
 /* ===== list ===== */
-const knownGroups = () => [...new Set([...GROUPS, ...rows.map(r => r.group).filter(g => typeof g === "string" && g)])];
-const planKey = r => (PLANS[r.plan] ? r.plan : "NONE");
+const allGroups = () => [...new Set([...cfg.groups, ...rows.map(r => r.group).filter(g => typeof g === "string" && g)])];
 
 function render() {
   const now = Date.now();
   for (const r of rows) r._st = statusOf(r, now);
-  const q = $("search").value.trim().toUpperCase();
-  const groups = knownGroups();
+  const q = normDigits($("search").value).trim().toUpperCase();
+  const groups = allGroups();
   const noGroup = rows.some(r => !r.group);
-  const noPlan = rows.some(r => !PLANS[r.plan]);
+  const noPlan = rows.some(r => !planOf(r.plan));
   if (fGroup !== "ALL" && !(fGroup === "NONE" ? noGroup : groups.includes(fGroup))) fGroup = "ALL";
-  if (fPlan === "NONE" && !noPlan) fPlan = "ALL";
+  if (fPlan !== "ALL" && !(fPlan === "NONE" ? noPlan : !!planOf(fPlan))) fPlan = "ALL";
 
-  const mQ = r => !q || r.id.toUpperCase().includes(q) || String(r.customerName || "").toUpperCase().includes(q) || String(r.contact || "").toUpperCase().includes(q);
+  const mQ = r => !q || r.id.toUpperCase().includes(q) || String(r.customerName || "").toUpperCase().includes(q) || normDigits(r.contact || "").toUpperCase().includes(q);
   const mG = r => fGroup === "ALL" || (fGroup === "NONE" ? !r.group : r.group === fGroup);
   const mP = r => fPlan === "ALL" || planKey(r) === fPlan;
   const mS = r => !fStatus || (fStatus === "on" ? (r._st === "on" || r._st === "perm") : r._st === fStatus);
@@ -385,7 +472,6 @@ function render() {
     onclick: () => { fStatus = fStatus === k ? null : k; render(); }
   }, el("b", {}, String(sc[k])), el("span", {}, l))));
 
-  // group chips
   const gItems = [["ALL", "الكل"], ...groups.map(g => [g, g]), ...(noGroup ? [["NONE", "بدون فئة"]] : [])];
   $("gChips").replaceChildren(...gItems.map(([k, l]) => el("button", {
     class: "chip" + (fGroup === k ? " sel" : ""), "data-v": k, type: "button",
@@ -394,15 +480,15 @@ function render() {
 
   // plan chips: counted with every filter except plan (for influencer statements)
   const base = rows.filter(r => mQ(r) && mG(r) && mS(r));
-  const pc = { ALL: base.length, YEAR: 0, HALF: 0, TRIAL: 0, NONE: 0 };
+  const pc = { ALL: base.length, NONE: 0 };
+  for (const p of cfg.plans) pc[p.id] = 0;
   for (const r of base) pc[planKey(r)]++;
-  const pItems = [["ALL", "الكل"], ...PLAN_KEYS.map(k => [k, PLANS[k].label]), ...(noPlan ? [["NONE", "بدون نوع"]] : [])];
+  const pItems = [["ALL", "الكل"], ...cfg.plans.map(p => [p.id, p.label]), ...(noPlan ? [["NONE", "بدون باقة"]] : [])];
   $("pChips").replaceChildren(...pItems.map(([k, l]) => el("button", {
     class: "chip" + (fPlan === k ? " sel" : ""), "data-v": k, type: "button",
     onclick: () => { fPlan = k; render(); }
   }, l, el("i", {}, String(pc[k])))));
 
-  // sort
   $("sortSeg").replaceChildren(...[["exp", "الأقرب انتهاءً"], ["new", "الأحدث"]].map(([k, l]) => el("button", {
     class: sortBy === k ? "sel" : "", "data-v": k, type: "button", onclick: () => { sortBy = k; render(); }
   }, l)));
@@ -449,7 +535,7 @@ function card(r, now) {
     el("div", { class: "c-name" },
       el("span", { class: "nm" }, String(r.customerName || r.doctorName || "—")),
       r.group ? el("span", { class: "tag g" }, String(r.group)) : null,
-      el("span", { class: "tag p-" + pk }, pk === "NONE" ? "بدون نوع" : PLANS[pk].label)),
+      el("span", { class: "tag " + planCls(pk), "data-plan": pk }, pk === "NONE" ? "بدون باقة" : planOf(pk).label)),
     contactNode(r.contact),
     el("div", { class: "c-line" }, e === null ? "بلا تاريخ انتهاء ⚠️" : `${r._st === "exp" ? "انتهى" : "ينتهي"} ${fmt(e)} · ${rel(e, now)}`),
     subs.length ? el("div", { class: "c-sub" }, subs.join(" · ")) : null,
@@ -474,14 +560,15 @@ function card(r, now) {
 
 /* ===== sheets ===== */
 function openSheet(title, ...kids) {
-  $("sheet").replaceChildren(el("div", { class: "grab" }), el("h2", {}, title), ...kids);
+  $("sheet").replaceChildren(el("div", { class: "grab" }), el("h2", {}, title), ...kids.flat().filter(k => k !== null && k !== undefined && k !== false));
+  $("sheet").scrollTop = 0;
   $("ov").classList.add("show");
   document.body.classList.add("lock");
 }
 function closeSheet() { $("ov").classList.remove("show"); document.body.classList.remove("lock"); }
 $("ov").addEventListener("click", e => { if (e.target === $("ov")) closeSheet(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
-const cancelBtn = () => el("button", { class: "btn ghost", type: "button", onclick: closeSheet }, "إلغاء");
+const cancelBtn = (label = "إلغاء", fn = closeSheet) => el("button", { class: "btn ghost", type: "button", onclick: fn }, label);
 const titleWithCode = (t, code) => [t + " ", el("span", { class: "code" }, code)];
 
 function optRow(items, cur, onPick) {
@@ -493,34 +580,35 @@ function optRow(items, cur, onPick) {
 }
 function groupPicker(cur) {
   let g = cur || "";
-  const chips = knownGroups().filter(x => x !== "TRIAL");      // TRIAL is a type now, not a group
+  const chips = cfg.groups;
   const custom = el("input", { class: "inp ltr", dir: "ltr", maxlength: "20", placeholder: "أو اكتب فئة جديدة", autocomplete: "off" });
   if (g && !chips.includes(g)) custom.value = g;
   const row = optRow(chips.map(x => [x, x]), custom.value ? null : g, v => { g = v; custom.value = ""; });
   custom.addEventListener("input", () => row.paint(custom.value.trim() ? null : g));
   return {
     node: el("div", {}, row.node, custom),
-    get: () => (custom.value.trim() ? custom.value.trim().replace(/\s+/g, " ").toUpperCase() : g)
+    get: () => (custom.value.trim() ? normGroup(custom.value) : g)
   };
 }
-// Subscription type + duration. Durations offered depend on the type.
+// Plan + duration. Durations offered come from the plan's own list (first = default).
 function planPicker(cur, onChange) {
-  let plan = PLANS[cur] ? cur : null;
-  let dur = plan ? PLANS[plan].def : null;
-  const hint = el("div", { class: "note" }, "اختر نوع الاشتراك أولاً.");
+  let plan = planOf(cur) ? cur : null;
+  let dur = plan ? durKey(planOf(plan).durs[0]) : null;
+  const hint = el("div", { class: "note" }, "اختر الباقة أولاً.");
   const dRow = el("div", { class: "opts" });
   const custom = el("input", { class: "inp", type: "datetime-local" });
   custom.addEventListener("input", onChange);
   function buildD() {
     hint.hidden = !!plan;
-    dRow.replaceChildren(...(plan ? [...PLANS[plan].durs, "custom"] : []).map(id => el("button", {
+    const opts = plan ? [...planOf(plan).durs.map(d => [durKey(d), durLabel(d)]), ["custom", "تاريخ محدد"]] : [];
+    dRow.replaceChildren(...opts.map(([id, l]) => el("button", {
       class: "chip" + (dur === id ? " sel" : ""), type: "button", "data-v": id,
       onclick: () => { dur = id; buildD(); onChange(); }
-    }, DURS[id].label)));
+    }, l)));
     custom.hidden = !(plan && dur === "custom");
   }
-  const pRow = optRow(PLAN_KEYS.map(k => [k, PLANS[k].label]), plan, v => {
-    if (plan !== v) { plan = v; dur = PLANS[v].def; }
+  const pRow = optRow(cfg.plans.map(p => [p.id, p.label]), plan, v => {
+    if (plan !== v) { plan = v; dur = durKey(planOf(v).durs[0]); }
     buildD(); onChange();
   });
   buildD();
@@ -530,10 +618,9 @@ function planPicker(cur, onChange) {
     plan: () => plan,
     get(base) {
       if (!plan || !dur) return null;
-      if (dur !== "custom") return addDur(base, DURS[dur]);
-      if (!custom.value) return null;
-      const t = new Date(custom.value.slice(0, 16) + ":00+03:00").getTime();  // typed time = Baghdad time
-      return Number.isNaN(t) ? null : t;
+      if (dur === "custom") return localToMs(custom.value);
+      const d = planOf(plan).durs.find(x => durKey(x) === dur);
+      return d ? addDur(base, durSpec(d)) : null;
     }
   };
 }
@@ -541,20 +628,20 @@ function planPicker(cur, onChange) {
 function newSheet() {
   const name = el("input", { class: "inp", maxlength: "60", placeholder: "مثال: د. أحمد علي", autocomplete: "off" });
   const contact = el("input", { class: "inp ltr", dir: "ltr", maxlength: "60", placeholder: "@username  /  +9647xxxxxxxxx", autocomplete: "off" });
-  const gp = groupPicker("ME");
+  const gp = groupPicker(cfg.groups[0] || "");
   const pv = el("div", { class: "preview" });
   const err = el("div", { class: "err", role: "alert" });
   const pp = planPicker(null, upd);
   function upd() {
     const now = Date.now(), t = pp.get(now);
-    pv.textContent = !pp.plan() ? "اختر نوع الاشتراك والمدة." : t ? `ينتهي: ${fmt(t)} · ${rel(t, now)}` : "اختر التاريخ.";
+    pv.textContent = !pp.plan() ? "اختر الباقة والمدة." : t ? `ينتهي: ${fmt(t)} · ${rel(t, now)}` : "اختر التاريخ.";
   }
   const save = el("button", { class: "btn teal", type: "button" }, "إنشاء الكود");
   save.addEventListener("click", async () => {
     err.textContent = "";
     const nm = name.value.trim().replace(/\s+/g, " ");
     if (!nm) { err.textContent = "اكتب اسم الزبون."; name.focus(); return; }
-    if (!pp.plan()) { err.textContent = "اختر نوع الاشتراك."; return; }
+    if (!pp.plan()) { err.textContent = "اختر الباقة."; return; }
     const t = pp.get(Date.now());
     if (!t || t <= Date.now()) { err.textContent = "تاريخ الانتهاء غير صحيح أو في الماضي."; return; }
     busy(save, true, "جارِ الإنشاء…");
@@ -563,8 +650,10 @@ function newSheet() {
       for (let i = 0; i < 5 && !code; i++) { const c = genCode(); if (!(await getDoc(doc(db, COL, c))).exists()) code = c; }
       if (!code) throw new Error("تعذّر توليد كود جديد، حاول مرة ثانية.");
       const nowIso = new Date().toISOString();
-      const data = { active: true, customerName: nm, group: gp.get() || "ME", plan: pp.plan(), expiresAt: toIso(t), createdAt: nowIso, updatedAt: nowIso };
-      const ct = contact.value.trim();
+      const group = gp.get();
+      const data = { active: true, customerName: nm, plan: pp.plan(), expiresAt: toIso(t), createdAt: nowIso, updatedAt: nowIso };
+      if (group) data.group = group;
+      const ct = normDigits(contact.value).trim();
       if (ct) data.contact = ct;
       await setDoc(doc(db, COL, code), data);
       const r = { id: code, ...data };
@@ -572,13 +661,14 @@ function newSheet() {
       openId = code;
       render();
       doneSheet(r);
+      rememberGroup(group);
     } catch (e) { err.textContent = errText(e); busy(save, false, "إنشاء الكود"); }
   });
   openSheet("كود جديد",
     field("اسم الزبون (يظهر له داخل التطبيق)", name),
     field("معرّف التواصل · اختياري", contact),
     field("الفئة", gp.node),
-    field("نوع الاشتراك", pp.pNode),
+    field("الباقة", pp.pNode),
     field("المدة", pp.dNode),
     pv, err,
     el("div", { class: "sbtns" }, cancelBtn(), save));
@@ -591,7 +681,7 @@ function infoRows(pairs) {
 function doneSheet(r) {
   openSheet("تم إنشاء الكود ✓",
     el("div", { class: "big" }, r.id),
-    infoRows([["الاسم", r.customerName], ["التواصل", r.contact], ["الفئة", r.group], ["النوع", PLANS[r.plan]?.label], ["ينتهي", fmt(parseExp(r.expiresAt))]]),
+    infoRows([["الاسم", r.customerName], ["التواصل", r.contact], ["الفئة", r.group], ["الباقة", planOf(r.plan)?.label], ["ينتهي", fmt(parseExp(r.expiresAt))]]),
     el("div", { class: "sbtns" },
       el("button", { class: "btn ghost", type: "button", onclick: () => copy(r.id) }, "نسخ الكود"),
       el("button", { class: "btn teal", type: "button", onclick: () => copy(msgFor(r)) }, "نسخ الرسالة")),
@@ -607,13 +697,13 @@ function renewSheet(r) {
     const t = pp.get(base());
     const L = [];
     if (cur) L.push(`الحالي: ${fmt(cur)}`);
-    L.push(!pp.plan() ? "اختر نوع الاشتراك والمدة." : t ? `الجديد: ${fmt(t)}` : "اختر التاريخ.");
+    L.push(!pp.plan() ? "اختر الباقة والمدة." : t ? `الجديد: ${fmt(t)}` : "اختر التاريخ.");
     pv.textContent = L.join("\n");
   }
   const save = el("button", { class: "btn teal", type: "button" }, "حفظ التجديد");
   save.addEventListener("click", async () => {
     err.textContent = "";
-    if (!pp.plan()) { err.textContent = "اختر نوع الاشتراك."; return; }
+    if (!pp.plan()) { err.textContent = "اختر الباقة."; return; }
     const t = pp.get(base());
     if (!t || t <= Date.now()) { err.textContent = "تاريخ غير صحيح أو في الماضي."; return; }
     busy(save, true);
@@ -622,7 +712,7 @@ function renewSheet(r) {
   });
   openSheet(titleWithCode("تجديد", r.id),
     el("div", { class: "note" }, "المدة تُضاف على تاريخ الانتهاء الحالي، أو من الآن إذا كان منتهياً. التجديد يفعّل الكود أيضاً."),
-    field("نوع الاشتراك", pp.pNode),
+    field("الباقة", pp.pNode),
     field("المدة", pp.dNode),
     pv, err,
     el("div", { class: "sbtns" }, cancelBtn(), save));
@@ -634,28 +724,55 @@ function editSheet(r) {
   const contact = el("input", { class: "inp ltr", dir: "ltr", maxlength: "60", placeholder: "@username  /  +9647xxxxxxxxx", autocomplete: "off" });
   contact.value = r.contact || "";
   const gp = groupPicker(r.group);
-  let plan = PLANS[r.plan] ? r.plan : null;
-  const pRow = optRow(PLAN_KEYS.map(k => [k, PLANS[k].label]), plan, v => { plan = v; });
+  let plan = planOf(r.plan) ? r.plan : null;
+  const pRow = optRow(cfg.plans.map(p => [p.id, p.label]), plan, v => { plan = v; });
+  // expiry date, editable directly (Baghdad time)
+  const e0 = parseExp(r.expiresAt);
+  const orig = e0 === null ? "" : toLocalInput(e0);
+  const dateIn = el("input", { class: "inp", type: "datetime-local" });
+  dateIn.value = orig;
+  const dNote = el("div", { class: "note" });
+  function updD() {
+    const v = dateIn.value;
+    if (!v) { dNote.textContent = e0 === null ? "هذا الكود بلا تاريخ انتهاء. اتركه فارغاً حتى يبقى كذلك." : "اكتب تاريخ الانتهاء."; return; }
+    const t = localToMs(v);
+    if (t === null) { dNote.textContent = "تاريخ غير صحيح."; return; }
+    dNote.textContent = t < Date.now() ? "⚠️ هذا التاريخ في الماضي: الكود يصير منتهي ولا يفتح." : `بتوقيت بغداد · ينتهي ${rel(t, Date.now())}`;
+  }
+  dateIn.addEventListener("input", updD);
+  dateIn.addEventListener("change", updD);
   const err = el("div", { class: "err", role: "alert" });
   const save = el("button", { class: "btn teal", type: "button" }, "حفظ");
   save.addEventListener("click", async () => {
     err.textContent = "";
     const nm = name.value.trim().replace(/\s+/g, " ");
     if (!nm) { err.textContent = "اكتب الاسم."; return; }
-    const data = { customerName: nm, contact: contact.value.trim() };
+    const data = { customerName: nm, contact: normDigits(contact.value).trim() };
     const g = gp.get();
     if (g) data.group = g;
     if (plan) data.plan = plan;
+    if (dateIn.value !== orig) {
+      if (!dateIn.value) {
+        if (e0 !== null) { err.textContent = "اكتب تاريخ الانتهاء."; return; }
+      } else {
+        const t = localToMs(dateIn.value);
+        if (t === null) { err.textContent = "تاريخ غير صحيح."; return; }
+        data.expiresAt = toIso(t);
+        if (t > Date.now() && r._st === "exp") data.active = true;   // an expired code given a future date works again
+      }
+    }
     busy(save, true);
-    if (await patch(r, data, "تم الحفظ ✓")) closeSheet(); else busy(save, false);
+    if (await patch(r, data, "تم الحفظ ✓")) { closeSheet(); rememberGroup(g); } else busy(save, false);
   });
   openSheet(titleWithCode("تعديل", r.id),
     field("اسم الزبون (يظهر له داخل التطبيق)", name),
     field("معرّف التواصل (لا يظهر للزبون)", contact),
     field("الفئة (لا تظهر للزبون)", gp.node),
-    field("نوع الاشتراك", pRow.node, el("div", { class: "note" }, "تغيير النوع هنا لا يغيّر تاريخ الانتهاء. للتمديد استعمل «تجديد».")),
+    field("الباقة", pRow.node),
+    field("تاريخ الانتهاء", dateIn, dNote),
     err,
     el("div", { class: "sbtns" }, cancelBtn(), save));
+  updD();
 }
 function confirmSheet(title, text, okLabel, danger, action) {
   const ok = el("button", { class: "btn " + (danger ? "danger" : "pri"), type: "button" }, okLabel);
@@ -674,6 +791,140 @@ function toggleSheet(r) {
 function logoutSheet(r) {
   confirmSheet("إخراج من الجهاز", `يُسجَّل خروج ${r.customerName || "الزبون"} من جهازه الحالي خلال دقيقتين تقريباً، ويقدر يدخل مرة ثانية بنفس الكود على أي جهاز. استعمله إذا غيّر جهازه أو طلب ذلك.`, "إخراج", false,
     () => patch(r, { sessionId: null }, "تم الإخراج ✓"));
+}
+
+/* ===== settings: groups & plans ===== */
+// Delete needs two taps; a reason string from precheck blocks it.
+function delButton(precheck, action, setErr) {
+  const b = el("button", { class: "mbtn del", type: "button" }, "حذف");
+  let t = null;
+  b.addEventListener("click", async ev => {
+    ev.stopPropagation();
+    setErr("");
+    const why = precheck();
+    if (why) { setErr(why); return; }
+    if (!t) {
+      b.classList.add("armed"); b.textContent = "تأكيد الحذف";
+      t = setTimeout(() => { t = null; b.classList.remove("armed"); b.textContent = "حذف"; }, 4000);
+      return;
+    }
+    clearTimeout(t); t = null; b.disabled = true;
+    await action();
+  });
+  return b;
+}
+function settingsSheet() {
+  openSheet("الإعدادات",
+    rulesWarn(),
+    el("button", { class: "rowbtn", type: "button", "data-go": "groups", onclick: groupsSheet }, el("span", {}, "الفئات"), el("i", {}, `${cfg.groups.length} ‹`)),
+    el("button", { class: "rowbtn", type: "button", "data-go": "plans", onclick: plansSheet }, el("span", {}, "الباقات"), el("i", {}, `${cfg.plans.length} ‹`)),
+    infoRows([["الحساب", auth.currentUser?.email || ""], ["عدد الأكواد", String(rows.length)]]),
+    el("div", { class: "sbtns" }, cancelBtn("إغلاق"), el("button", { class: "btn danger", type: "button", id: "logoutBtn", onclick: () => signOut(auth) }, "تسجيل الخروج")));
+}
+function groupsSheet() {
+  const err = el("div", { class: "err", role: "alert" });
+  const setErr = t => { err.textContent = t; };
+  const list = el("div", { class: "mlist" });
+  const used = g => rows.filter(r => r.group === g).length;
+  function paint() {
+    list.replaceChildren(...cfg.groups.map(g => el("div", { class: "mrow", "data-g": g },
+      el("div", { class: "minfo" }, el("bdi", { class: "mname" }, g), el("span", { class: "msub" }, codesTxt(used(g)))),
+      delButton(() => (used(g) ? `ما يمكن حذف ${g} لأن عليها ${codesTxt(used(g))}. غيّر فئتهم من «تعديل» أولاً.` : null),
+        async () => { await saveCfg({ ...cfg, groups: cfg.groups.filter(x => x !== g) }, "تم حذف الفئة"); paint(); }, setErr))));
+    if (!cfg.groups.length) list.append(el("div", { class: "note" }, "لا توجد فئات."));
+  }
+  const inp = el("input", { class: "inp ltr", dir: "ltr", maxlength: "20", placeholder: "اسم الفئة الجديدة", autocomplete: "off" });
+  const add = el("button", { class: "btn teal", type: "button" }, "إضافة");
+  add.addEventListener("click", async () => {
+    setErr("");
+    const g = normGroup(inp.value);
+    if (!g) { setErr("اكتب اسم الفئة."); return; }
+    if (cfg.groups.includes(g)) { setErr("هذه الفئة موجودة."); return; }
+    busy(add, true);
+    if (await saveCfg({ ...cfg, groups: [...cfg.groups, g] }, "تمت إضافة الفئة ✓")) { inp.value = ""; paint(); }
+    busy(add, false);
+  });
+  openSheet("الفئات",
+    rulesWarn(),
+    el("div", { class: "note" }, "الفئة تعني مصدر الزبون: أنت، فارماكون، أو مؤثر. لا تظهر للزبون."),
+    list,
+    field("إضافة فئة", el("div", { class: "addrow" }, inp, add)),
+    err,
+    el("div", { class: "sbtns" }, cancelBtn("رجوع", settingsSheet)));
+  paint();
+}
+function plansSheet() {
+  const err = el("div", { class: "err", role: "alert" });
+  const setErr = t => { err.textContent = t; };
+  const list = el("div", { class: "mlist" });
+  const used = id => rows.filter(r => r.plan === id).length;
+  function paint() {
+    list.replaceChildren(...cfg.plans.map(p => el("div", { class: "mrow", "data-p": p.id },
+      el("div", { class: "minfo" },
+        el("span", { class: "tag " + planCls(p.id) }, p.label),
+        el("span", { class: "msub" }, `${p.durs.map(durLabel).join(" · ")} — ${codesTxt(used(p.id))}`)),
+      el("button", { class: "mbtn", type: "button", onclick: () => planEditSheet(p) }, "تعديل"),
+      delButton(() => (used(p.id) ? `ما يمكن حذف «${p.label}» لأن عليها ${codesTxt(used(p.id))}. تقدر تغيّر اسمها أو مددها من «تعديل».`
+        : cfg.plans.length <= 1 ? "لازم تبقى باقة واحدة على الأقل." : null),
+        async () => { await saveCfg({ ...cfg, plans: cfg.plans.filter(x => x.id !== p.id) }, "تم حذف الباقة"); paint(); }, setErr))));
+  }
+  openSheet("الباقات",
+    rulesWarn(),
+    el("div", { class: "note" }, "اسم الباقة يظهر للزبون في رسالة الكود. تغيير الاسم أو المدد لا يغيّر تواريخ الأكواد الموجودة."),
+    list,
+    el("button", { class: "btn teal", type: "button", id: "addPlanBtn", style: "width:100%;margin-top:12px", onclick: () => planEditSheet(null) }, "+ باقة جديدة"),
+    err,
+    el("div", { class: "sbtns" }, cancelBtn("رجوع", settingsSheet)));
+  paint();
+}
+function planEditSheet(p) {
+  const isNew = !p;
+  const durs = p ? clone(p.durs) : [];
+  const name = el("input", { class: "inp", maxlength: "30", placeholder: "مثال: 3 أشهر", autocomplete: "off" });
+  name.value = p?.label || "";
+  const box = el("div", { class: "opts" });
+  const err = el("div", { class: "err", role: "alert" });
+  function paintD() {
+    box.replaceChildren(...durs.map((d, i) => el("span", { class: "dchip" + (i === 0 ? " def" : ""), "data-d": durKey(d) },
+      el("button", { class: "dl", type: "button", onclick: () => { durs.unshift(...durs.splice(i, 1)); paintD(); } }, durLabel(d) + (i === 0 ? " · الافتراضية" : "")),
+      el("button", { class: "dx", type: "button", "aria-label": "حذف " + durLabel(d), onclick: () => { durs.splice(i, 1); paintD(); } }, "×"))));
+    if (!durs.length) box.append(el("div", { class: "note" }, "لم تُضف أي مدة بعد."));
+  }
+  const num = el("input", { class: "inp num", type: "text", inputmode: "numeric", maxlength: "3", placeholder: "العدد", autocomplete: "off" });
+  let unit = "m";
+  const uRow = optRow([["d", "أيام"], ["m", "أشهر"]], unit, v => { unit = v; });
+  const addD = el("button", { class: "btn ghost", type: "button" }, "إضافة المدة");
+  addD.addEventListener("click", () => {
+    err.textContent = "";
+    const raw = normDigits(num.value).trim();
+    const n = /^\d{1,3}$/.test(raw) ? Number(raw) : NaN;
+    const max = unit === "d" ? 365 : 36;
+    if (!(n >= 1 && n <= max)) { err.textContent = unit === "d" ? "عدد الأيام من 1 إلى 365." : "عدد الأشهر من 1 إلى 36."; return; }
+    if (durs.some(x => x.n === n && x.u === unit)) { err.textContent = "هذه المدة موجودة."; return; }
+    durs.push({ n, u: unit });
+    num.value = "";
+    paintD();
+  });
+  const save = el("button", { class: "btn teal", type: "button" }, isNew ? "إضافة الباقة" : "حفظ");
+  save.addEventListener("click", async () => {
+    err.textContent = "";
+    const label = name.value.trim().replace(/\s+/g, " ");
+    if (!label) { err.textContent = "اكتب اسم الباقة."; return; }
+    if (cfg.plans.some(x => x.label === label && x.id !== p?.id)) { err.textContent = "توجد باقة بنفس الاسم."; return; }
+    if (!durs.length) { err.textContent = "أضف مدة واحدة على الأقل."; return; }
+    const plan = { id: p?.id || ("P" + Date.now().toString(36).toUpperCase()), label, durs };
+    const plans = isNew ? [...cfg.plans, plan] : cfg.plans.map(x => (x.id === plan.id ? plan : x));
+    busy(save, true);
+    if (await saveCfg({ ...cfg, plans }, isNew ? "تمت إضافة الباقة ✓" : "تم الحفظ ✓")) plansSheet(); else busy(save, false);
+  });
+  openSheet(isNew ? "باقة جديدة" : "تعديل الباقة",
+    rulesWarn(),
+    field("اسم الباقة (يظهر في رسالة الزبون)", name),
+    field("المدد", box, el("div", { class: "note" }, "الأولى هي التي تنختار تلقائياً. اضغط أي مدة حتى تصير الأولى، و× لحذفها.")),
+    field("إضافة مدة", el("div", { class: "addrow" }, num, uRow.node, addD)),
+    err,
+    el("div", { class: "sbtns" }, cancelBtn("رجوع", plansSheet), save));
+  paintD();
 }
 
 /* ===== auth ===== */
@@ -702,8 +953,11 @@ function boot() {
     if (u) load(); else { rows = []; show("vLogin"); }
   });
   $("loginBtn").onclick = login;
-  $("outBtn").onclick = $("deniedOut").onclick = () => signOut(auth);
+  $("deniedOut").onclick = () => signOut(auth);
   $("reloadBtn").onclick = load;
+  $("setBtn").onclick = settingsSheet;
+  $("gEdit").onclick = groupsSheet;
+  $("pEdit").onclick = plansSheet;
   $("newBtn").onclick = newSheet;
   $("search").addEventListener("input", render);
 }
