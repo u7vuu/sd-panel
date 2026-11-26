@@ -35,6 +35,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.inp:disabled{opacity:.45}
 .ltr{direction:ltr;unicode-bidi:isolate}
 
 .hdr{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid rgba(255,255,255,.06)}
@@ -207,16 +208,18 @@ const DB_ID = "ai-studio-dosekonpediatric-8407c5c2-c06d-44f4-87ea-8605ec99f51a";
 const COL = "codes";
 const CFG_COL = "panel", CFG_DOC = "settings";   // groups + plans live here, never inside "codes"
 const SITE = "https://salvusdose.com";
-const VERSION = "3.2";            // shown in Settings so the live copy can be checked
+const VERSION = "3.4";            // shown in Settings so the live copy can be checked
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 chars, no I O 0 1 (same as the server)
 const DEFAULT_CFG = {
   groups: ["ME", "FARMAKON", "HISHAM"],
   plans: [
     { id: "YEAR",  label: "سنوي",     durs: [{ n: 12, u: "m" }] },
     { id: "HALF",  label: "نصف سنوي", durs: [{ n: 6, u: "m" }, { n: 7, u: "m" }] },
-    { id: "TRIAL", label: "تجربة",    durs: [{ n: 1, u: "d" }, { n: 3, u: "d" }, { n: 7, u: "d" }, { n: 1, u: "m" }] }
+    { id: "TRIAL", label: "تجربة",    durs: [{ n: 1, u: "d" }, { n: 3, u: "d" }, { n: 7, u: "d" }, { n: 1, u: "m" }] },
+    { id: "PERM",  label: "بلا انتهاء", durs: [{ n: 0, u: "x" }] }
   ]
 };
+const CFG_V = 2;                  // settings version: 2 = the "بلا انتهاء" package was offered once
 const OFF = 3 * 3600e3;          // Baghdad = UTC+3 all year
 const DAY = 86400e3;
 const SOON = 3 * DAY;            // "ينتهي قريباً" window
@@ -243,8 +246,10 @@ function addDur(baseMs, d) {
   w.setUTCDate(Math.min(day, dim));           // 31 Jan + 1 month = 28/29 Feb
   return w.getTime() - OFF;
 }
+const PERM = "perm";              // "no expiry" choice (expiresAt = null, the server treats it as unlimited)
 const durSpec = d => (d.u === "d" ? { days: d.n } : { months: d.n });
-const durKey = d => `${d.n}${d.u}`;
+const durKey = d => (d.u === "x" ? PERM : `${d.n}${d.u}`);
+const isPermPlan = p => !!p && p.durs.length > 0 && p.durs.every(d => d.u === "x");
 const p2 = n => String(n).padStart(2, "0");
 function toIso(ms) {
   const w = new Date(ms + OFF);
@@ -284,6 +289,7 @@ function plural(n, one, two, few, many) {
   return `${n} ${many}`;
 }
 function durLabel(d) {
+  if (d.u === "x") return "بلا انتهاء";
   if (d.u === "d") return d.n === 7 ? "أسبوع" : plural(d.n, "يوم", "يومين", "أيام", "يوم");
   if (d.n === 12) return "سنة";
   if (d.n === 24) return "سنتين";
@@ -327,6 +333,7 @@ function sanitizeCfg(raw) {
     if (!label) continue;
     const durs = [];
     if (Array.isArray(p.durs)) for (const d of p.durs) {
+      if (d?.u === "x") { if (!durs.some(x => x.u === "x")) durs.push({ n: 0, u: "x" }); continue; }
       const n = Math.round(Number(d?.n)), u = d?.u;
       const okD = (u === "d" && n >= 1 && n <= 365) || (u === "m" && n >= 1 && n <= 36);
       if (okD && !durs.some(x => x.n === n && x.u === u)) durs.push({ n, u });
@@ -354,6 +361,7 @@ function msgFor(r) {
   const p = planOf(r.plan);
   if (p) L.push(`الاشتراك: ${p.label}`);
   if (e) L.push(`صالح لغاية: ${fmtLong(e)}`);
+  else if (e === null && !isPermPlan(p)) L.push("صالح: بدون تاريخ انتهاء");
   L.push("الكود يشتغل على جهاز واحد 🌹");
   return L.join("\n");
 }
@@ -403,7 +411,14 @@ async function load() {
   const [cr, sr] = await Promise.allSettled([getDocs(collection(db, COL)), getDoc(doc(db, CFG_COL, CFG_DOC))]);
   if (sr.status === "fulfilled") {
     cfgWritable = true;
-    cfg = sr.value.exists() ? sanitizeCfg(sr.value.data()) : clone(DEFAULT_CFG);
+    if (sr.value.exists()) {
+      const raw = sr.value.data();
+      cfg = sanitizeCfg(raw);
+      if (!(Number(raw?.v) >= CFG_V)) {                // saved by an older page: offer "بلا انتهاء" once
+        if (!cfg.plans.some(isPermPlan)) cfg.plans.push({ ...clone(DEFAULT_CFG.plans[3]), id: cfg.plans.some(p => p.id === "PERM") ? "PERM2" : "PERM" });
+        setDoc(doc(db, CFG_COL, CFG_DOC), { ...cfg, v: CFG_V, updatedAt: new Date().toISOString() }).catch(() => {});
+      }
+    } else cfg = clone(DEFAULT_CFG);
   } else if (String(sr.reason?.code || "").includes("permission-denied")) {
     cfgWritable = false;                      // old rules: codes still work, settings use defaults
   }
@@ -434,7 +449,7 @@ async function saveCfg(next, okMsg) {
   if (!cfgWritable) { toast("لازم تحدّث قواعد الحماية في Firebase أولاً."); return false; }
   const clean = sanitizeCfg(next);
   try {
-    await setDoc(doc(db, CFG_COL, CFG_DOC), { ...clean, updatedAt: new Date().toISOString() });
+    await setDoc(doc(db, CFG_COL, CFG_DOC), { ...clean, v: CFG_V, updatedAt: new Date().toISOString() });
     cfg = clean;
     render();
     if (okMsg) toast(okMsg);
@@ -539,7 +554,7 @@ function card(r, now) {
       r.group ? el("span", { class: "tag g" }, String(r.group)) : null,
       el("span", { class: "tag " + planCls(pk), "data-plan": pk }, pk === "NONE" ? "بدون باقة" : planOf(pk).label)),
     contactNode(r.contact),
-    el("div", { class: "c-line" }, e === null ? "بلا تاريخ انتهاء ⚠️" : `${r._st === "exp" ? "انتهى" : "ينتهي"} ${fmt(e)} · ${rel(e, now)}`),
+    el("div", { class: "c-line" }, e === null ? "بلا تاريخ انتهاء" : `${r._st === "exp" ? "انتهى" : "ينتهي"} ${fmt(e)} · ${rel(e, now)}`),
     subs.length ? el("div", { class: "c-sub" }, subs.join(" · ")) : null,
     el("div", { class: "acts" },
       el("button", { class: "main", type: "button", onclick: stop(() => copy(msgFor(r))) }, "نسخ الرسالة"),
@@ -602,7 +617,8 @@ function planPicker(cur, onChange) {
   custom.addEventListener("input", onChange);
   function buildD() {
     hint.hidden = !!plan;
-    const opts = plan ? [...planOf(plan).durs.map(d => [durKey(d), durLabel(d)]), ["custom", "تاريخ محدد"]] : [];
+    const pd = plan ? planOf(plan).durs : [];
+    const opts = plan ? [...pd.map(d => [durKey(d), durLabel(d)]), ...(isPermPlan(planOf(plan)) ? [] : [["custom", "تاريخ محدد"]])] : [];
     dRow.replaceChildren(...opts.map(([id, l]) => el("button", {
       class: "chip" + (dur === id ? " sel" : ""), type: "button", "data-v": id,
       onclick: () => { dur = id; buildD(); onChange(); }
@@ -620,6 +636,7 @@ function planPicker(cur, onChange) {
     plan: () => plan,
     get(base) {
       if (!plan || !dur) return null;
+      if (dur === PERM) return PERM;
       if (dur === "custom") return localToMs(custom.value);
       const d = planOf(plan).durs.find(x => durKey(x) === dur);
       return d ? addDur(base, durSpec(d)) : null;
@@ -636,7 +653,7 @@ function newSheet() {
   const pp = planPicker(null, upd);
   function upd() {
     const now = Date.now(), t = pp.get(now);
-    pv.textContent = !pp.plan() ? "اختر الباقة والمدة." : t ? `ينتهي: ${fmt(t)} · ${rel(t, now)}` : "اختر التاريخ.";
+    pv.textContent = !pp.plan() ? "اختر الباقة والمدة." : t === PERM ? "⚠️ بلا تاريخ انتهاء: الكود يبقى شغال حتى تعطّله أنت." : t ? `ينتهي: ${fmt(t)} · ${rel(t, now)}` : "اختر التاريخ.";
   }
   const save = el("button", { class: "btn teal", type: "button" }, "إنشاء الكود");
   save.addEventListener("click", async () => {
@@ -645,7 +662,7 @@ function newSheet() {
     if (!nm) { err.textContent = "اكتب اسم الزبون."; name.focus(); return; }
     if (!pp.plan()) { err.textContent = "اختر الباقة."; return; }
     const t = pp.get(Date.now());
-    if (!t || t <= Date.now()) { err.textContent = "تاريخ الانتهاء غير صحيح أو في الماضي."; return; }
+    if (t !== PERM && (!t || t <= Date.now())) { err.textContent = "تاريخ الانتهاء غير صحيح أو في الماضي."; return; }
     busy(save, true, "جارِ الإنشاء…");
     try {
       let code = null;
@@ -653,7 +670,7 @@ function newSheet() {
       if (!code) throw new Error("تعذّر توليد كود جديد، حاول مرة ثانية.");
       const nowIso = new Date().toISOString();
       const group = gp.get();
-      const data = { active: true, customerName: nm, plan: pp.plan(), expiresAt: toIso(t), createdAt: nowIso, updatedAt: nowIso };
+      const data = { active: true, customerName: nm, plan: pp.plan(), expiresAt: t === PERM ? null : toIso(t), createdAt: nowIso, updatedAt: nowIso };
       if (group) data.group = group;
       const ct = normDigits(contact.value).trim();
       if (ct) data.contact = ct;
@@ -683,7 +700,7 @@ function infoRows(pairs) {
 function doneSheet(r) {
   openSheet("تم إنشاء الكود ✓",
     el("div", { class: "big" }, r.id),
-    infoRows([["الاسم", r.customerName], ["التواصل", r.contact], ["الفئة", r.group], ["الباقة", planOf(r.plan)?.label], ["ينتهي", fmt(parseExp(r.expiresAt))]]),
+    infoRows([["الاسم", r.customerName], ["التواصل", r.contact], ["الفئة", r.group], ["الباقة", planOf(r.plan)?.label], ["ينتهي", parseExp(r.expiresAt) === null ? "بلا انتهاء" : fmt(parseExp(r.expiresAt))]]),
     el("div", { class: "sbtns" },
       el("button", { class: "btn ghost", type: "button", onclick: () => copy(r.id) }, "نسخ الكود"),
       el("button", { class: "btn teal", type: "button", onclick: () => copy(msgFor(r)) }, "نسخ الرسالة")),
@@ -699,7 +716,7 @@ function renewSheet(r) {
     const t = pp.get(base());
     const L = [];
     if (cur) L.push(`الحالي: ${fmt(cur)}`);
-    L.push(!pp.plan() ? "اختر الباقة والمدة." : t ? `الجديد: ${fmt(t)}` : "اختر التاريخ.");
+    L.push(!pp.plan() ? "اختر الباقة والمدة." : t === PERM ? "الجديد: بلا تاريخ انتهاء" : t ? `الجديد: ${fmt(t)}` : "اختر التاريخ.");
     pv.textContent = L.join("\n");
   }
   const save = el("button", { class: "btn teal", type: "button" }, "حفظ التجديد");
@@ -707,9 +724,9 @@ function renewSheet(r) {
     err.textContent = "";
     if (!pp.plan()) { err.textContent = "اختر الباقة."; return; }
     const t = pp.get(base());
-    if (!t || t <= Date.now()) { err.textContent = "تاريخ غير صحيح أو في الماضي."; return; }
+    if (t !== PERM && (!t || t <= Date.now())) { err.textContent = "تاريخ غير صحيح أو في الماضي."; return; }
     busy(save, true);
-    const ok = await patch(r, { expiresAt: toIso(t), active: true, plan: pp.plan(), renewedAt: new Date().toISOString() }, "تم التجديد ✓");
+    const ok = await patch(r, { expiresAt: t === PERM ? null : toIso(t), active: true, plan: pp.plan(), renewedAt: new Date().toISOString() }, "تم التجديد ✓");
     if (ok) closeSheet(); else busy(save, false);
   });
   openSheet(titleWithCode("تجديد", r.id),
@@ -727,16 +744,24 @@ function editSheet(r) {
   contact.value = r.contact || "";
   const gp = groupPicker(r.group);
   let plan = planOf(r.plan) ? r.plan : null;
-  const pRow = optRow(cfg.plans.map(p => [p.id, p.label]), plan, v => { plan = v; });
+  const pRow = optRow(cfg.plans.map(p => [p.id, p.label]), plan, v => {
+    plan = v;
+    if (isPermPlan(planOf(v))) perm = true;           // "بلا انتهاء" package -> no date
+    else if (perm) perm = false;                      // any other package needs a date
+    syncPerm();
+  });
   // expiry date, editable directly (Baghdad time)
   const e0 = parseExp(r.expiresAt);
   const orig = e0 === null ? "" : toLocalInput(e0);
   const dateIn = el("input", { class: "inp", type: "datetime-local" });
   dateIn.value = orig;
   const dNote = el("div", { class: "note" });
+  let perm = e0 === null;
+  function syncPerm() { dateIn.disabled = perm; if (!perm && !dateIn.value && orig) dateIn.value = orig; updD(); }
   function updD() {
+    if (perm) { dNote.textContent = "بلا تاريخ انتهاء: الكود يبقى شغال حتى تعطّله أنت. لإضافة تاريخ اختر باقة ثانية."; return; }
     const v = dateIn.value;
-    if (!v) { dNote.textContent = e0 === null ? "هذا الكود بلا تاريخ انتهاء. اتركه فارغاً حتى يبقى كذلك." : "اكتب تاريخ الانتهاء."; return; }
+    if (!v) { dNote.textContent = "اكتب تاريخ الانتهاء."; return; }
     const t = localToMs(v);
     if (t === null) { dNote.textContent = "تاريخ غير صحيح."; return; }
     dNote.textContent = t < Date.now() ? "⚠️ هذا التاريخ في الماضي: الكود يصير منتهي ولا يفتح." : `بتوقيت بغداد · ينتهي ${rel(t, Date.now())}`;
@@ -753,15 +778,18 @@ function editSheet(r) {
     const g = gp.get();
     if (g) data.group = g;
     if (plan) data.plan = plan;
-    if (dateIn.value !== orig) {
-      if (!dateIn.value) {
-        if (e0 !== null) { err.textContent = "اكتب تاريخ الانتهاء."; return; }
-      } else {
-        const t = localToMs(dateIn.value);
-        if (t === null) { err.textContent = "تاريخ غير صحيح."; return; }
-        data.expiresAt = toIso(t);
-        if (t > Date.now() && r._st === "exp") data.active = true;   // an expired code given a future date works again
+    if (perm) {
+      if (e0 !== null) {
+        data.expiresAt = null;
+        if (r._st === "exp") data.active = true;                       // an expired code made permanent works again
       }
+    } else if (!dateIn.value) {
+      err.textContent = "اكتب تاريخ الانتهاء."; return;
+    } else if (e0 === null || dateIn.value !== orig) {
+      const t = localToMs(dateIn.value);
+      if (t === null) { err.textContent = "تاريخ غير صحيح."; return; }
+      data.expiresAt = toIso(t);
+      if (t > Date.now() && r._st === "exp") data.active = true;     // an expired code given a future date works again
     }
     busy(save, true);
     if (await patch(r, data, "تم الحفظ ✓")) { closeSheet(); rememberGroup(g); } else busy(save, false);
@@ -774,7 +802,7 @@ function editSheet(r) {
     field("تاريخ الانتهاء", dateIn, dNote),
     err,
     el("div", { class: "sbtns" }, cancelBtn(), save));
-  updD();
+  syncPerm();
 }
 function confirmSheet(title, text, okLabel, danger, action) {
   const ok = el("button", { class: "btn " + (danger ? "danger" : "pri"), type: "button" }, okLabel);
@@ -895,10 +923,14 @@ function planEditSheet(p) {
   }
   const num = el("input", { class: "inp num", type: "text", inputmode: "numeric", maxlength: "3", placeholder: "العدد", autocomplete: "off" });
   let unit = "m";
-  const uRow = optRow([["d", "أيام"], ["m", "أشهر"]], unit, v => { unit = v; });
+  const uRow = optRow([["d", "أيام"], ["m", "أشهر"], ["x", "بلا انتهاء"]], unit, v => { unit = v; num.hidden = v === "x"; });
   const addD = el("button", { class: "btn ghost", type: "button" }, "إضافة المدة");
   addD.addEventListener("click", () => {
     err.textContent = "";
+    if (unit === "x") {
+      if (durs.some(x => x.u === "x")) { err.textContent = "هذه المدة موجودة."; return; }
+      durs.push({ n: 0, u: "x" }); paintD(); return;
+    }
     const raw = normDigits(num.value).trim();
     const n = /^\d{1,3}$/.test(raw) ? Number(raw) : NaN;
     const max = unit === "d" ? 365 : 36;
