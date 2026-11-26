@@ -207,6 +207,7 @@ const DB_ID = "ai-studio-dosekonpediatric-8407c5c2-c06d-44f4-87ea-8605ec99f51a";
 const COL = "codes";
 const CFG_COL = "panel", CFG_DOC = "settings";   // groups + plans live here, never inside "codes"
 const SITE = "https://salvusdose.com";
+const VERSION = "3.2";            // shown in Settings so the live copy can be checked
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 chars, no I O 0 1 (same as the server)
 const DEFAULT_CFG = {
   groups: ["ME", "FARMAKON", "HISHAM"],
@@ -819,7 +820,7 @@ function settingsSheet() {
     rulesWarn(),
     el("button", { class: "rowbtn", type: "button", "data-go": "groups", onclick: groupsSheet }, el("span", {}, "الفئات"), el("i", {}, `${allGroups().length} ‹`)),
     el("button", { class: "rowbtn", type: "button", "data-go": "plans", onclick: plansSheet }, el("span", {}, "الباقات"), el("i", {}, `${cfg.plans.length} ‹`)),
-    infoRows([["الحساب", auth.currentUser?.email || ""], ["عدد الأكواد", String(rows.length)]]),
+    infoRows([["الحساب", auth.currentUser?.email || ""], ["عدد الأكواد", String(rows.length)], ["نسخة الصفحة", VERSION]]),
     el("div", { class: "sbtns" }, cancelBtn("إغلاق"), el("button", { class: "btn danger", type: "button", id: "logoutBtn", onclick: () => signOut(auth) }, "تسجيل الخروج")));
 }
 function groupsSheet() {
