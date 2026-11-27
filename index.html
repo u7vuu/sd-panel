@@ -102,11 +102,13 @@ main{max-width:720px;margin:0 auto;padding:14px 12px 112px}
 a.ct{text-decoration:underline}
 .c-line{font-size:13px;color:var(--mute);margin-top:4px}
 .c-sub{font-size:12px;color:var(--mute);margin-top:3px;opacity:.85}
+.c-warn{font-size:12.5px;font-weight:600;color:var(--exp);margin-top:5px}
 .acts{display:none;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .card.open .acts{display:flex}
 .acts button{flex:1 1 auto;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:9px 10px;font-size:13px;min-height:40px}
 .acts .main{background:var(--teal);color:var(--teal-ink);border-color:transparent;font-weight:700}
 .acts .warn{color:var(--exp)}
+.acts .hot{border-color:var(--exp);color:var(--exp);font-weight:700}
 .empty{text-align:center;color:var(--mute);padding:36px 10px}
 
 .fab{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:max(18px,calc(env(safe-area-inset-bottom) + 8px));border:0;border-radius:999px;padding:14px 28px;font-weight:800;font-size:16px;background:var(--teal);color:var(--teal-ink);box-shadow:0 10px 28px rgba(11,35,65,.35)}
@@ -209,7 +211,7 @@ const DB_ID = "ai-studio-dosekonpediatric-8407c5c2-c06d-44f4-87ea-8605ec99f51a";
 const COL = "codes";
 const CFG_COL = "panel", CFG_DOC = "settings";   // groups + plans live here, never inside "codes"
 const SITE = "https://salvusdose.com";
-const VERSION = "3.6";            // shown in Settings so the live copy can be checked
+const VERSION = "3.7";            // shown in Settings so the live copy can be checked
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 chars, no I O 0 1 (same as the server)
 const DEFAULT_CFG = {
   groups: ["ME", "FARMAKON", "HISHAM"],
@@ -224,6 +226,7 @@ const CFG_V = 2;                  // settings version: 2 = the "بلا انته�
 const OFF = 3 * 3600e3;          // Baghdad = UTC+3 all year
 const DAY = 86400e3;
 const SOON = 3 * DAY;            // "ينتهي قريباً" window
+const LOGIN_LIMIT = 3;            // same as the server: 3 successful logins per code in 24 h
 
 /* ===== pure helpers ===== */
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -286,6 +289,9 @@ function statusOf(r, now) {
   if (e === null) return "perm";
   if (e - now < SOON) return "soon";
   return "on";
+}
+function recentLogins(r, now) {
+  return Array.isArray(r.recentLogins) ? r.recentLogins.filter(t => typeof t === "number" && now - t >= 0 && now - t < DAY) : [];
 }
 function plural(n, one, two, few, many) {
   if (n === 1) return one;
@@ -370,7 +376,7 @@ function msgFor(r) {
   L.push("الكود يشتغل على جهاز واحد 🌹");
   return L.join("\n");
 }
-window.__sd = { validBonus, genCode, addDur, toIso, toMs, parseExp, statusOf, fmt, fmtLong, rel, plural, contactHref, msgFor, durLabel, sanitizeCfg, normDigits, localToMs, toLocalInput };
+window.__sd = { recentLogins, validBonus, genCode, addDur, toIso, toMs, parseExp, statusOf, fmt, fmtLong, rel, plural, contactHref, msgFor, durLabel, sanitizeCfg, normDigits, localToMs, toLocalInput };
 
 /* ===== ui helpers ===== */
 const $ = id => document.getElementById(id);
@@ -551,6 +557,9 @@ function card(r, now) {
   if (rn) subs.push(`جُدّد ${fmtDate(rn)}`);
   if (ll) subs.push(`آخر دخول ${fmt(ll)}`);
   if (Number(r.loginCount) > 0) subs.push(`دخل ${plural(Number(r.loginCount), "مرة واحدة", "مرتين", "مرات", "مرة")}`);
+  const rl = recentLogins(r, now);
+  const locked = rl.length >= LOGIN_LIMIT;
+  if (rl.length && !locked) subs.push(`دخول آخر 24 ساعة: ${rl.length} من ${LOGIN_LIMIT}`);
   const stop = fn => ev => { ev.stopPropagation(); fn(); };
   const c = el("article", { class: "card" + (r.id === openId ? " open" : ""), "data-code": r.id },
     el("div", { class: "c-top" }, el("span", { class: "code" }, r.id), el("span", { class: "badge " + stc }, stl)),
@@ -562,12 +571,14 @@ function card(r, now) {
     contactNode(r.contact),
     el("div", { class: "c-line" }, e === null ? "بلا تاريخ انتهاء" : `${r._st === "exp" ? "انتهى" : "ينتهي"} ${fmt(e)} · ${rel(e, now)}`),
     subs.length ? el("div", { class: "c-sub" }, subs.join(" · ")) : null,
+    locked ? el("div", { class: "c-warn" }, `⛔ وصل حد الدخول اليومي (${LOGIN_LIMIT} مرات خلال 24 ساعة) · يفتح ${rel(Math.min(...rl) + DAY, now)}`) : null,
     el("div", { class: "acts" },
       el("button", { class: "main", type: "button", onclick: stop(() => copy(msgFor(r))) }, "نسخ الرسالة"),
       el("button", { type: "button", onclick: stop(() => copy(r.id)) }, "نسخ الكود"),
       el("button", { type: "button", onclick: stop(() => renewSheet(r)) }, "تجديد"),
       el("button", { type: "button", onclick: stop(() => editSheet(r)) }, "تعديل"),
       el("button", { type: "button", onclick: stop(() => logoutSheet(r)) }, "إخراج من الجهاز"),
+      rl.length ? el("button", { class: locked ? "hot" : null, type: "button", onclick: stop(() => resetLoginsSheet(r)) }, "تصفير محاولات الدخول") : null,
       r._st === "exp" ? null
         : r.active === true
           ? el("button", { class: "warn", type: "button", onclick: stop(() => toggleSheet(r)) }, "تعطيل")
@@ -918,6 +929,10 @@ function toggleSheet(r) {
   else
     confirmSheet(titleWithCode("تفعيل", r.id), `سيعمل الكود عند ${who} من جديد حتى تاريخ انتهائه.`, "تفعيل", false,
       () => patch(r, { active: true }, "تم التفعيل ✓"));
+}
+function resetLoginsSheet(r) {
+  confirmSheet("تصفير محاولات الدخول", `يرجع عدد مرات دخول ${r.customerName || "الزبون"} خلال آخر 24 ساعة إلى صفر، فيقدر يدخل فوراً. استعمله إذا قفل عليه الدخول بسبب الحد اليومي (${LOGIN_LIMIT} مرات).`, "تصفير", false,
+    () => patch(r, { recentLogins: [] }, "تم التصفير ✓"));
 }
 function logoutSheet(r) {
   confirmSheet("إخراج من الجهاز", `يُسجَّل خروج ${r.customerName || "الزبون"} من جهازه الحالي خلال دقيقتين تقريباً، ويقدر يدخل مرة ثانية بنفس الكود على أي جهاز. استعمله إذا غيّر جهازه أو طلب ذلك.`, "إخراج", false,
