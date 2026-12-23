@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b2341">
+<title>SalvusDose · إدارة الأكواد</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --navy:#0b2341;--teal:#2bc4b0;--teal-ink:#05322c;
+  --bg:#f3f6fa;--card:#fff;--soft:#f1f5f9;--ink:#0f1b2d;--mute:#5f6f84;--line:#e2e8f0;
+  --chip:#fff;--chip-sel:#0b2341;--chip-sel-ink:#fff;--pri:#0b2341;--pri-ink:#fff;--link:#0e7490;
+  --shadow:0 1px 2px rgba(15,27,45,.05),0 4px 14px rgba(15,27,45,.05);
+  --on:#15803d;--on-bg:#dcfce7;--soon:#c2410c;--soon-bg:#ffedd5;--exp:#dc2626;--exp-bg:#fee2e2;
+  --off:#475569;--off-bg:#e2e8f0;--perm:#7c3aed;--perm-bg:#ede9fe;
+  --year:#0f766e;--year-bg:#ccfbf1;--half:#1d4ed8;--half-bg:#dbeafe;--trial:#a16207;--trial-bg:#fef3c7;--pink:#be185d;--pink-bg:#fce7f3;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0a1220;--card:#111c2e;--soft:#17253b;--ink:#e7eef7;--mute:#97a6ba;--line:#24354f;
+  --chip:#111c2e;--chip-sel:#2bc4b0;--chip-sel-ink:#05322c;--pri:#2b4f80;--pri-ink:#fff;--link:#67e8f9;
+  --shadow:none;
+  --on:#4ade80;--on-bg:rgba(74,222,128,.13);--soon:#fb923c;--soon-bg:rgba(251,146,60,.15);--exp:#f87171;--exp-bg:rgba(248,113,113,.15);
+  --off:#a8b5c6;--off-bg:rgba(168,181,198,.15);--perm:#c4b5fd;--perm-bg:rgba(196,181,253,.15);
+  --year:#5eead4;--year-bg:rgba(94,234,212,.13);--half:#93c5fd;--half-bg:rgba(147,197,253,.14);--trial:#fcd34d;--trial-bg:rgba(252,211,77,.13);--pink:#f9a8d4;--pink-bg:rgba(249,168,212,.14);
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.inp:disabled{opacity:.45}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+.hdr{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{flex:1;display:flex;flex-direction:column;line-height:1.25;overflow:hidden}
+.brand>span{font-weight:800;font-size:17px;white-space:nowrap}
+.brand b{color:var(--teal)}
+#who{font-size:11.5px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext;text-align:right}
+.hbtn{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;padding:7px 11px;font-size:13px}
+
+main{max-width:720px;margin:0 auto;padding:14px 12px 112px}
+.state{text-align:center;padding:64px 18px}
+.state h2{margin:14px 0 6px;font-size:19px}
+.state p{color:var(--mute);margin:0 0 20px;line-height:1.7}
+.logo{width:64px;height:64px;border-radius:18px;background:var(--navy);color:var(--teal);font:900 38px/64px system-ui,sans-serif;margin:0 auto}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--teal);margin:0 auto 12px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
+
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;min-height:46px}
+.btn.teal{background:var(--teal);color:var(--teal-ink)}
+.btn.pri{background:var(--pri);color:var(--pri-ink)}
+.btn.ghost{background:var(--card);border:1px solid var(--line)}
+.btn.danger{background:#dc2626;color:#fff}
+.btn:disabled{opacity:.55}
+
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 2px 7px;text-align:center;box-shadow:var(--shadow)}
+.tile b{display:block;font-size:20px;line-height:1.25}
+.tile span{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-on b{color:var(--on)}.t-soon b{color:var(--soon)}.t-exp b{color:var(--exp)}.t-off b{color:var(--off)}
+.tile.sel{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+
+#search{display:block;width:100%;margin-top:12px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;-webkit-appearance:none;appearance:none}
+.frow{display:flex;align-items:flex-start;gap:8px;margin-top:10px}
+.frow .flbl{margin-top:2px}
+.flbl{flex:none;border:0;background:none;padding:6px 0;font-size:12px;color:var(--link);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px;white-space:nowrap}
+.chip.sel{background:var(--chip-sel);color:var(--chip-sel-ink);border-color:var(--chip-sel)}
+.chip i{font-style:normal;opacity:.65;margin-inline-start:5px;font-size:12px}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 2px 8px}
+#countLbl{font-size:13px;color:var(--mute)}
+.seg{display:flex;gap:2px;background:var(--soft);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:5px 10px;font-size:12.5px;color:var(--mute)}
+.seg button.sel{background:var(--card);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+
+#list{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px;box-shadow:var(--shadow);cursor:pointer;scroll-margin:76px 0 92px}
+.card.open{border-color:var(--teal)}
+.c-top{display:flex;align-items:center;gap:8px}
+.code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:700;font-size:14.5px;letter-spacing:.4px;direction:ltr;unicode-bidi:isolate}
+.badge{margin-inline-start:auto;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.b-on{color:var(--on);background:var(--on-bg)}.b-soon{color:var(--soon);background:var(--soon-bg)}.b-exp{color:var(--exp);background:var(--exp-bg)}.b-off{color:var(--off);background:var(--off-bg)}.b-perm{color:var(--perm);background:var(--perm-bg)}
+.c-name{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}
+.nm{font-weight:650}
+.tag{font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.tag.g{background:var(--soft);color:var(--mute);direction:ltr;unicode-bidi:isolate}
+.pc0{color:var(--year);background:var(--year-bg)}.pc1{color:var(--half);background:var(--half-bg)}.pc2{color:var(--trial);background:var(--trial-bg)}.pc3{color:var(--perm);background:var(--perm-bg)}.pc4{color:var(--pink);background:var(--pink-bg)}.pc5{color:var(--off);background:var(--off-bg)}
+.tag.pn{color:var(--mute);border:1px dashed var(--line)}
+.tag.bn{color:var(--on);background:var(--on-bg)}
+.ct{display:inline-block;margin-top:4px;color:var(--link);font-size:13px;direction:ltr;unicode-bidi:isolate}
+a.ct{text-decoration:underline}
+.c-line{font-size:13px;color:var(--mute);margin-top:4px}
+.c-sub{font-size:12px;color:var(--mute);margin-top:3px;opacity:.85}
+.c-warn{font-size:12.5px;font-weight:600;color:var(--exp);margin-top:5px}
+.acts{display:none;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.card.open .acts{display:flex}
+.acts button,.acts a{flex:1 1 30%;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:9px 8px;font-size:13px;min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:inherit}
+.acts .wide{flex-basis:46%}
+.acts button.main,.acts a.main{background:var(--teal);color:var(--teal-ink);border-color:transparent;font-weight:700}
+.acts button.warn{color:var(--exp)}
+.acts button.hot{border-color:var(--exp);color:var(--exp);font-weight:700}
+.empty{text-align:center;color:var(--mute);padding:36px 10px}
+.empty .btn{display:block;margin:14px auto 0}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+#syncLbl{font-size:11.5px;color:var(--mute);opacity:.85;display:block}
+.linkbtn{display:block;border:0;background:none;padding:6px 0 0;color:inherit;font-weight:700;text-decoration:underline;font-size:13px}
+
+.fab{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:max(18px,calc(env(safe-area-inset-bottom) + 8px));border:0;border-radius:999px;padding:14px 28px;font-weight:800;font-size:16px;background:var(--teal);color:var(--teal-ink);box-shadow:0 10px 28px rgba(11,35,65,.35)}
+
+.ov{position:fixed;inset:0;z-index:10;background:rgba(5,12,24,.55);display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:10px 16px max(18px,env(safe-area-inset-bottom));max-height:92vh;overflow:auto;overscroll-behavior:contain}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.sheet h2{margin:0 0 4px;font-size:18px}
+.fld{margin-top:12px}
+.fld>label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.inp{display:block;width:100%;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;min-height:46px}
+.inp.ltr{text-align:right}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts+.inp,.opts+.note+.inp{margin-top:8px}
+.preview{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:14px;font-size:14px;line-height:1.75;white-space:pre-line}
+.info{white-space:normal}
+.warnbox{background:var(--soon-bg);color:var(--soon);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.7;margin-top:8px}
+.rowbtn{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;font-weight:600;font-size:15px;text-align:start}
+.rowbtn i{font-style:normal;color:var(--mute);font-weight:500;font-size:13px}
+.mlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.mrow{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:8px 10px}
+.minfo{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.mname{font-weight:650}
+.msub{font-size:12px;color:var(--mute)}
+.mbtn{flex:none;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 10px;font-size:12.5px;min-height:36px}
+.mbtn.del{color:var(--exp)}
+.mbtn.armed{background:#dc2626;color:#fff;border-color:#dc2626}
+.addrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.addrow>.inp{flex:1 1 140px;width:auto}
+.addrow>.btn{flex:none}
+.inp.num{flex:0 0 96px!important;text-align:center}
+.dchip{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--chip)}
+.dchip button{border:0;background:transparent;padding:6px 11px;font-size:13px;min-height:34px}
+.dchip.def{border-color:var(--teal)}
+.dchip.def .dl{color:var(--teal);font-weight:700}
+.dchip .dx{color:var(--exp);border-inline-start:1px solid var(--line);padding:6px 10px}
+.info span{color:var(--mute)}
+.note{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.6}
+.err{color:var(--exp);font-size:13.5px;margin-top:8px;min-height:1.2em}
+.sbtns{display:flex;gap:8px;margin-top:14px}
+.sbtns .btn{flex:1}
+.big{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:22px;font-weight:800;direction:ltr;text-align:center;background:var(--soft);border-radius:14px;padding:16px 10px;letter-spacing:1px;margin-top:8px;-webkit-user-select:all;user-select:all}
+#toast{position:fixed;z-index:20;top:72px;left:50%;transform:translateX(-50%);background:#0f1b2d;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="brand"><span>Salvus<b>Dose</b></span><small id="who">إدارة الأكواد</small></div>
+  <button class="hbtn" id="reloadBtn" hidden>تحديث</button>
+  <button class="hbtn" id="setBtn" hidden>الإعدادات</button>
+</header>
+
+<main>
+  <section id="vLoading" class="state"><div class="spin"></div><p>جارِ التحميل…</p></section>
+
+  <section id="vLogin" class="state" hidden>
+    <div class="logo">S</div>
+    <h2>إدارة أكواد SalvusDose</h2>
+    <p>الدخول مسموح لحساب Google الخاص بالإدارة فقط.</p>
+    <button class="btn teal" id="loginBtn">الدخول بحساب Google</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </section>
+
+  <section id="vError" class="state" hidden>
+    <h2>لا يوجد اتصال</h2>
+    <p id="errMsg"></p>
+    <button class="btn teal" id="retryBtn">إعادة المحاولة</button>
+  </section>
+
+  <section id="vDenied" class="state" hidden>
+    <h2>هذا الحساب ليس له صلاحية</h2>
+    <p id="deniedMsg"></p>
+    <button class="btn ghost" id="deniedOut">الخروج وتجربة حساب آخر</button>
+  </section>
+
+  <section id="vApp" hidden>
+    <div class="tiles" id="tiles"></div>
+    <input id="search" type="search" placeholder="ابحث بالكود أو الاسم أو الرقم" autocomplete="off" enterkeyhint="search">
+    <div class="frow"><button class="flbl" id="gEdit" type="button">الفئة ✎</button><div class="chips" id="gChips"></div></div>
+    <div class="frow"><button class="flbl" id="pEdit" type="button">الباقة ✎</button><div class="chips" id="pChips"></div></div>
+    <div class="bar"><div><span id="countLbl"></span><span id="syncLbl"></span></div><div class="seg" id="sortSeg"></div></div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<button class="fab" id="newBtn" hidden>+ كود جديد</button>
+<div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocsFromServer, doc, getDocFromServer, setDoc, updateDoc, deleteField } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ===== settings ===== */
+const FIREBASE = {
+  apiKey: "AIzaSyB28KU7o-RBnlMSduAaW44AEgzvyHdcXVI",
+  authDomain: "dose-kon.firebaseapp.com",
+  projectId: "dose-kon",
+  appId: "1:251130417767:web:073abaaddd4ca20fb87ac2",
+  messagingSenderId: "251130417767"
+};
+const DB_ID = "ai-studio-dosekonpediatric-8407c5c2-c06d-44f4-87ea-8605ec99f51a";
+const COL = "codes";
+const CFG_COL = "panel", CFG_DOC = "settings";   // groups + plans live here, never inside "codes"
+const SITE = "https://salvusdose.com";
+const VERSION = "3.8";            // shown in Settings so the live copy can be checked
+const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 chars, no I O 0 1 (same as the server)
+const DEFAULT_CFG = {
+  groups: ["ME", "FARMAKON", "HISHAM"],
+  plans: [
+    { id: "YEAR",  label: "سنوي",     durs: [{ n: 12, u: "m" }] },
+    { id: "HALF",  label: "نصف سنوي", durs: [{ n: 6, u: "m" }, { n: 7, u: "m" }] },
+    { id: "TRIAL", label: "تجربة",    durs: [{ n: 1, u: "d" }, { n: 3, u: "d" }, { n: 7, u: "d" }, { n: 1, u: "m" }] },
+    { id: "PERM",  label: "بلا انتهاء", durs: [{ n: 0, u: "x" }] }
+  ]
+};
+const CFG_V = 2;                  // settings version: 2 = the "بلا انتهاء" package was offered once
+const OFF = 3 * 3600e3;          // Baghdad = UTC+3 all year
+const DAY = 86400e3;
+const SOON = 7 * DAY;            // reminder goes out a week before; "ينتهي قريباً" window
+const STALE = 10 * 60e3;          // back on the page after 10 min: refresh quietly
+const LOGIN_LIMIT = 3;            // same as the server: 3 successful logins per code in 24 h
+
+/* ===== pure helpers ===== */
+const clone = o => JSON.parse(JSON.stringify(o));
+// Arabic-Indic and Persian digits -> 0-9 (Arabic keyboards type these)
+const normDigits = s => String(s ?? "").replace(/[٠-٩]/g, c => c.charCodeAt(0) - 0x0660).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 0x06F0);
+const normGroup = s => normDigits(s).trim().replace(/\s+/g, " ").toUpperCase().slice(0, 20);
+function genCode() {
+  const b = new Uint8Array(12);
+  crypto.getRandomValues(b);
+  let s = "";
+  for (const x of b) s += ALPHABET[x & 31];   // 256 is a multiple of 32: no bias
+  return `SD-${s.slice(0, 4)}-${s.slice(4, 8)}-${s.slice(8, 12)}`;
+}
+function addDur(baseMs, d) {
+  if (d.days) return baseMs + d.days * DAY;
+  const w = new Date(baseMs + OFF);           // Baghdad wall clock held in UTC fields
+  const day = w.getUTCDate();
+  w.setUTCDate(1);
+  w.setUTCMonth(w.getUTCMonth() + d.months);
+  const dim = new Date(Date.UTC(w.getUTCFullYear(), w.getUTCMonth() + 1, 0)).getUTCDate();
+  w.setUTCDate(Math.min(day, dim));           // 31 Jan + 1 month = 28/29 Feb
+  return w.getTime() - OFF;
+}
+const PERM = "perm";              // "no expiry" choice (expiresAt = null, the server treats it as unlimited)
+const durSpec = d => (d.u === "d" ? { days: d.n } : { months: d.n });
+const durKey = d => (d.u === "x" ? PERM : `${d.n}${d.u}`);
+const isPermPlan = p => !!p && p.durs.length > 0 && p.durs.every(d => d.u === "x");
+// Free extra time on top of a package (influencer / offer): days 1-365 or months 1-12.
+const BONUS_QUICK = [null, { n: 15, u: "d" }, { n: 1, u: "m" }, { n: 2, u: "m" }];
+const bonusKey = b => (b ? `${b.n}${b.u}` : "none");
+const validBonus = b => !!b && Number.isInteger(b.n) && ((b.u === "d" && b.n >= 1 && b.n <= 365) || (b.u === "m" && b.n >= 1 && b.n <= 12));
+const p2 = n => String(n).padStart(2, "0");
+function toIso(ms) {
+  const w = new Date(ms + OFF);
+  return `${w.getUTCFullYear()}-${p2(w.getUTCMonth() + 1)}-${p2(w.getUTCDate())}T${p2(w.getUTCHours())}:${p2(w.getUTCMinutes())}:00+03:00`;
+}
+function toLocalInput(ms) { return toIso(ms).slice(0, 16); }                 // value for <input type=datetime-local>
+function localToMs(v) {                                                    // typed time = Baghdad time
+  if (!v) return null;
+  const t = new Date(String(v).slice(0, 16) + ":00+03:00").getTime();
+  return Number.isNaN(t) ? null : t;
+}
+function toMs(v) {
+  if (v === null || v === undefined || v === "") return null;
+  let t;
+  if (typeof v?.toDate === "function") t = v.toDate().getTime();
+  else if (typeof v === "number") t = v;
+  else t = new Date(String(v)).getTime();
+  return Number.isNaN(t) ? null : t;
+}
+// Read expiresAt exactly like the server: empty = no expiry, unreadable = already expired.
+function parseExp(v) {
+  if (v === null || v === undefined || v === "") return null;
+  return toMs(v) ?? 0;
+}
+function statusOf(r, now) {
+  const e = parseExp(r.expiresAt);
+  if (e !== null && e < now) return "exp";    // the server also turns expired codes to active:false
+  if (r.active !== true) return "off";        // only boolean true opens the app
+  if (e === null) return "perm";
+  if (e - now < SOON) return "soon";
+  return "on";
+}
+function recentLogins(r, now) {
+  return Array.isArray(r.recentLogins) ? r.recentLogins.filter(t => typeof t === "number" && now - t >= 0 && now - t < DAY) : [];
+}
+function plural(n, one, two, few, many) {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (n >= 3 && n <= 10) return `${n} ${few}`;
+  return `${n} ${many}`;
+}
+function durLabel(d) {
+  if (d.u === "x") return "بلا انتهاء";
+  if (d.u === "d") return d.n === 7 ? "أسبوع" : plural(d.n, "يوم", "يومين", "أيام", "يوم");
+  if (d.n === 12) return "سنة";
+  if (d.n === 24) return "سنتين";
+  return plural(d.n, "شهر", "شهرين", "أشهر", "شهر");
+}
+const codesTxt = n => (n ? plural(n, "كود واحد", "كودان", "أكواد", "كود") : "لا توجد أكواد");
+function wall(ms) { return new Date(ms + OFF); }
+function fmtDate(ms) { const w = wall(ms); return `${p2(w.getUTCDate())}/${p2(w.getUTCMonth() + 1)}/${w.getUTCFullYear()}`; }
+function clock(ms, am, pm) { const w = wall(ms); const h = w.getUTCHours(); return `${h % 12 || 12}:${p2(w.getUTCMinutes())} ${h < 12 ? am : pm}`; }
+function fmt(ms) { return `${fmtDate(ms)} ${clock(ms, "ص", "م")}`; }
+function fmtLong(ms) { return `${fmtDate(ms)} الساعة ${clock(ms, "صباحاً", "مساءً")}`; }
+function rel(ms, now) {
+  const d = ms - now, a = Math.abs(d);
+  let t;
+  if (a < 3600e3) t = plural(Math.max(1, Math.round(a / 60e3)), "دقيقة", "دقيقتين", "دقائق", "دقيقة");
+  else if (a < DAY) t = plural(Math.round(a / 3600e3), "ساعة", "ساعتين", "ساعات", "ساعة");
+  else t = plural(Math.round(a / DAY), "يوم", "يومين", "أيام", "يوم");
+  return (d >= 0 ? "بعد " : "قبل ") + t;
+}
+// @handle or t.me link -> Telegram; international or Iraqi mobile -> WhatsApp; anything else stays text
+function contactHref(v) {
+  const s = normDigits(v).trim();
+  let m = s.match(/^@([A-Za-z0-9_]{4,32})$/) || s.match(/^(?:https?:\/\/)?t\.me\/([A-Za-z0-9_]{4,32})\/?$/i);
+  if (m) return "https://t.me/" + m[1];
+  const d = s.replace(/[\s\-()\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "");   // pasted numbers carry invisible marks
+  m = d.match(/^(?:(?:\+|00)?9640?|0)?(7\d{9})$/);    // 07.., 7.., 9647.., +9647.., +96407..
+  if (m) return "https://wa.me/964" + m[1];
+  m = d.match(/^(?:\+|00)(\d{8,15})$/);
+  if (m) return "https://wa.me/" + m[1];
+  return null;
+}
+// Opens the customer's chat with the text already typed (nothing is sent until you press send).
+function sendHref(contact, text) { const h = contactHref(contact); return h ? `${h}?text=${encodeURIComponent(text)}` : null; }
+const contactKey = v => { const t = normDigits(v).trim(); return (contactHref(t) || t).toLowerCase(); };
+const nameKey = v => String(v ?? "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/^\s*(?:د|ص|دكتور|دكتوره|الدكتور|صيدلاني|صيدلي)\s*[.\/]?\s+/, "").replace(/\s+/g, " ").trim().toLowerCase();
+const phoneKey = v => normDigits(v).replace(/\D/g, "").replace(/^(?:(?:00)?9640?|0)/, "");
+function matches(r, raw) {
+  const q = normDigits(raw).trim().toUpperCase();
+  if (!q) return true;
+  const qc = q.replace(/[\s-]/g, "");
+  if (r.id.toUpperCase().includes(q) || (qc && r.id.toUpperCase().replace(/-/g, "").includes(qc))) return true;
+  const nm = String(r.customerName || r.doctorName || "");
+  if (nm.toUpperCase().includes(q) || (nameKey(raw) && nameKey(nm).includes(nameKey(raw)))) return true;
+  if (normDigits(r.contact || "").toUpperCase().includes(q)) return true;
+  if (/^[\d\s+()-]+$/.test(q)) { const k = phoneKey(q); return k.length >= 3 && phoneKey(r.contact || "").includes(k); }
+  return false;
+}
+// Settings from Firestore are cleaned before use; anything unreadable falls back to the defaults.
+function sanitizeCfg(raw) {
+  const out = { groups: [], plans: [] };
+  if (raw && Array.isArray(raw.groups)) {
+    for (const g of raw.groups) { const n = normGroup(g); if (n && !out.groups.includes(n) && out.groups.length < 50) out.groups.push(n); }
+  } else out.groups = clone(DEFAULT_CFG.groups);
+  if (raw && Array.isArray(raw.plans)) for (const p of raw.plans) {
+    if (!p || typeof p.id !== "string" || !/^[A-Za-z0-9_]{1,24}$/.test(p.id) || out.plans.some(x => x.id === p.id)) continue;
+    const label = String(p.label ?? "").trim().replace(/\s+/g, " ").slice(0, 30);
+    if (!label) continue;
+    const durs = [];
+    if (Array.isArray(p.durs)) for (const d of p.durs) {
+      if (d?.u === "x") { if (!durs.some(x => x.u === "x")) durs.push({ n: 0, u: "x" }); continue; }
+      const n = Math.round(Number(d?.n)), u = d?.u;
+      const okD = (u === "d" && n >= 1 && n <= 365) || (u === "m" && n >= 1 && n <= 36);
+      if (okD && !durs.some(x => x.n === n && x.u === u)) durs.push({ n, u });
+    }
+    if (durs.length) out.plans.push({ id: p.id, label, durs });
+  }
+  if (!out.plans.length) out.plans = clone(DEFAULT_CFG.plans);
+  return out;
+}
+
+/* ===== state ===== */
+let db, auth, rows = [];
+let cfg = clone(DEFAULT_CFG), cfgWritable = true;
+let cfgReady = false;             // true only after the saved groups/plans were really read from the server
+let loadedAt = 0, loadSeq = 0, dataVer = 0;
+let fStatus = null, fGroup = "ALL", fPlan = "ALL", sortBy = "exp", openId = null;
+const ST = { on: ["مفعّل", "b-on"], soon: ["ينتهي قريباً", "b-soon"], exp: ["منتهي", "b-exp"], off: ["معطّل", "b-off"], perm: ["بلا انتهاء", "b-perm"] };
+const ORDER = { soon: 0, on: 1, perm: 2, exp: 3, off: 4 };
+const TILES = [["on", "مفعّل"], ["soon", "ينتهي قريباً"], ["exp", "منتهي"], ["off", "معطّل"]];
+const planOf = id => cfg.plans.find(p => p.id === id);
+const planKey = r => (planOf(r.plan) ? r.plan : "NONE");
+const planCls = id => { const i = cfg.plans.findIndex(p => p.id === id); return i < 0 ? "pn" : "pc" + (i % 6); };
+
+function msgFor(r) {
+  const e = parseExp(r.expiresAt);
+  const L = ["كود الدخول الخاص بيك:", r.id, "", `الرابط: ${SITE}`];
+  const p = planOf(r.plan);
+  if (p) L.push(`الاشتراك: ${p.label}${validBonus(r.bonus) ? ` + ${durLabel(r.bonus)} مجاناً` : ""}`);
+  if (e) L.push(`صالح لغاية: ${fmtLong(e)}`);
+  else if (e === null && !isPermPlan(p)) L.push("صالح: بدون تاريخ انتهاء");
+  L.push("الكود يشتغل على جهاز واحد 🌹");
+  return L.join("\n");
+}
+function renewedMsg(r) {
+  const e = parseExp(r.expiresAt);
+  return `تم التجديد ✅ شكراً لاستمرارك ويانا 🌹 نفس الكود، ${e ? `صالح لغاية: ${fmtDate(e)}` : "بدون تاريخ انتهاء"}. إذا التطبيق طلب الكود، دخّله مرة ثانية.`;
+}
+function remindMsg(r, now) {
+  const e = parseExp(r.expiresAt);
+  return e > now
+    ? `هلا دكتور 🌹 اشتراكك بـ SalvusDose ينتهي بتاريخ ${fmtDate(e)}. للتجديد بنفس الكود، كلّي أي باقة تحب وأجدده إلك بدون توقف.`
+    : `هلا دكتور 🌹 اشتراكك بـ SalvusDose انتهى بتاريخ ${fmtDate(e)}. للتجديد بنفس الكود، كلّي أي باقة تحب وأجدده إلك.`;
+}
+// Reminder: paid codes ending within a week, or already ended. Never for trials or codes you disabled.
+const canRemind = r => !!parseExp(r.expiresAt) && r.plan !== "TRIAL" && (r._st === "soon" || r._st === "exp");
+window.__sd = { sendHref, contactKey, nameKey, matches, remindMsg, renewedMsg, recentLogins, validBonus, genCode, addDur, toIso, toMs, parseExp, statusOf, fmt, fmtLong, rel, plural, contactHref, msgFor, durLabel, sanitizeCfg, normDigits, localToMs, toLocalInput };
+
+/* ===== ui helpers ===== */
+const $ = id => document.getElementById(id);
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on") && typeof v === "function") e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k);
+  return e;
+}
+const field = (label, ...nodes) => el("div", { class: "fld" }, el("label", {}, label), ...nodes);
+let toastTimer;
+function toast(t, ms = 2400) { const n = $("toast"); n.textContent = t; n.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => n.classList.remove("show"), ms); }
+// Offline writes wait silently inside Firestore: say so instead of leaving a frozen button.
+async function slowNote(p) {
+  const t = setTimeout(() => toast("النت ضعيف: ما انحفظ بعد. خلي الصفحة مفتوحة لحد ما تطلع رسالة الحفظ.", 7000), 7000);
+  try { return await p; } finally { clearTimeout(t); }
+}
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch { const a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
+  toast("تم النسخ ✓");
+}
+function errText(e) {
+  const c = String(e?.code || "");
+  if (c.includes("permission-denied")) return "لا توجد صلاحية لهذا الحساب.";
+  if (c.includes("unavailable") || c.includes("network")) return "لا يوجد اتصال بالإنترنت، حاول مرة ثانية.";
+  if (c.includes("unauthenticated")) return "انتهت جلسة الدخول، سجّل الدخول مرة ثانية.";
+  return "حدث خطأ: " + (c || e?.message || e);
+}
+function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
+const rulesWarn = () => (!cfgReady && cfgWritable ? el("div", { class: "warnbox" }, "⚠️ ما انقرأت فئاتك وباقاتك بسبب النت، والمعروض هو الافتراضي. اضغط «تحديث» قبل أي تعديل عليها.") : cfgWritable ? null : el("div", { class: "warnbox" }, "⚠️ حفظ الفئات والباقات متوقف لأن قواعد الحماية في Firebase تحتاج تحديث. إدارة الأكواد تعمل عادي."));
+
+function show(v) {
+  for (const id of ["vLoading", "vLogin", "vError", "vDenied", "vApp"]) $(id).hidden = id !== v;
+  $("newBtn").hidden = v !== "vApp";
+  $("reloadBtn").hidden = v !== "vApp";
+  $("setBtn").hidden = v !== "vApp";
+}
+
+/* ===== data ===== */
+const timeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no({ code: "unavailable" }), ms))]);
+// Always reads from the server: an empty offline cache must never look like "no codes".
+async function load(auto = false) {
+  const my = ++loadSeq, ver = dataVer, first = !loadedAt;
+  if (first) show("vLoading");
+  busy($("reloadBtn"), true, "جارِ…");
+  const [cr, sr] = await Promise.allSettled([
+    timeout(getDocsFromServer(collection(db, COL)), 20e3),
+    timeout(getDocFromServer(doc(db, CFG_COL, CFG_DOC)), 20e3)]);
+  if (my !== loadSeq) return;                 // a newer load or another account took over
+  busy($("reloadBtn"), false, "تحديث");
+  if (ver !== dataVer) { render(); return; }  // something was saved meanwhile: keep the newer copy
+  if (sr.status === "fulfilled") {
+    cfgWritable = true;
+    if (sr.value.exists()) {
+      const raw = sr.value.data();
+      cfg = sanitizeCfg(raw);
+      if (!(Number(raw?.v) >= CFG_V)) {                // saved by an older page: offer "بلا انتهاء" once
+        if (!cfg.plans.some(isPermPlan)) cfg.plans.push({ ...clone(DEFAULT_CFG.plans[3]), id: cfg.plans.some(p => p.id === "PERM") ? "PERM2" : "PERM" });
+        setDoc(doc(db, CFG_COL, CFG_DOC), { ...cfg, v: CFG_V, updatedAt: new Date().toISOString() }).catch(() => {});
+      }
+    } else cfg = clone(DEFAULT_CFG);
+    cfgReady = true;
+  } else if (String(sr.reason?.code || "").includes("permission-denied")) {
+    cfgWritable = false;                      // old rules: codes still work, settings use defaults
+  }                                           // network error: keep what we have; cfgReady blocks saving defaults
+  if (cr.status === "fulfilled") {
+    rows = cr.value.docs.map(d => ({ id: d.id, ...d.data() }));
+    loadedAt = Date.now();
+    show("vApp");
+    render();
+    if (!cfgReady && cfgWritable) toast("ما انقرأت الفئات والباقات. اضغط «تحديث».", 5000);
+    else if (!first && !auto) toast("تم التحديث ✓");
+    return;
+  }
+  const e = cr.reason;
+  if (String(e?.code || "").includes("permission-denied")) {
+    rows = []; loadedAt = 0;
+    $("deniedMsg").textContent = `الحساب ${auth.currentUser?.email || ""} غير مسموح له بقراءة الأكواد.`;
+    show("vDenied");
+  } else if (first) {
+    $("errMsg").textContent = `${errText(e)} أكوادك محفوظة، بس ما انقرأت.`;
+    show("vError");
+  } else if (!auto) toast(`ما تم التحديث. المعروض من ${clock(loadedAt, "ص", "م")}.`, 4000);
+}
+async function patch(r, data, okMsg, remove = []) {
+  const upd = { ...data, updatedAt: new Date().toISOString() };
+  const gone = Object.fromEntries(remove.map(k => [k, deleteField()]));
+  try {
+    await slowNote(updateDoc(doc(db, COL, r.id), { ...upd, ...gone }));
+    dataVer++;
+    for (const x of new Set([r, rows.find(y => y.id === r.id) || r])) {   // the list may have been refreshed meanwhile
+      Object.assign(x, upd);
+      for (const k of remove) delete x[k];
+    }
+    openId = r.id;
+    render();
+    toast(okMsg);
+    return true;
+  } catch (e) { toast(errText(e)); return false; }
+}
+async function saveCfg(next, okMsg) {
+  if (!cfgWritable) { toast("لازم تحدّث قواعد الحماية في Firebase أولاً."); return false; }
+  if (!cfgReady) { toast("ما انقرأت فئاتك وباقاتك بعد. اضغط «تحديث» أولاً.", 4000); return false; }
+  const clean = sanitizeCfg(next);
+  try {
+    await slowNote(setDoc(doc(db, CFG_COL, CFG_DOC), { ...clean, v: CFG_V, updatedAt: new Date().toISOString() }));
+    dataVer++;
+    cfg = clean;
+    render();
+    if (okMsg) toast(okMsg);
+    return true;
+  } catch (e) {
+    if (String(e?.code || "").includes("permission-denied")) cfgWritable = false;
+    toast(errText(e));
+    return false;
+  }
+}
+// A group typed while making/editing a code is remembered for next time (quietly).
+function rememberGroup(g) { if (g && cfgWritable && cfgReady && !cfg.groups.includes(g)) saveCfg({ ...cfg, groups: [...cfg.groups, g] }); }
+
+/* ===== list ===== */
+const allGroups = () => [...new Set([...cfg.groups, ...rows.map(r => r.group).filter(g => typeof g === "string" && g)])];
+
+function render() {
+  const now = Date.now();
+  for (const r of rows) r._st = statusOf(r, now);
+  const q = $("search").value;
+  const groups = allGroups();
+  const noGroup = rows.some(r => !r.group);
+  const noPlan = rows.some(r => !planOf(r.plan));
+  if (fGroup !== "ALL" && !(fGroup === "NONE" ? noGroup : groups.includes(fGroup))) fGroup = "ALL";
+  if (fPlan !== "ALL" && !(fPlan === "NONE" ? noPlan : !!planOf(fPlan))) fPlan = "ALL";
+
+  const mQ = r => matches(r, q);
+  const mG = r => fGroup === "ALL" || (fGroup === "NONE" ? !r.group : r.group === fGroup);
+  const mP = r => fPlan === "ALL" || planKey(r) === fPlan;
+  const mS = r => !fStatus || (fStatus === "on" ? (r._st === "on" || r._st === "perm") : r._st === fStatus);
+
+  // status tiles: counted with every filter except status
+  const sc = { on: 0, soon: 0, exp: 0, off: 0 };
+  for (const r of rows) if (mQ(r) && mG(r) && mP(r)) sc[r._st === "perm" ? "on" : r._st]++;
+  $("tiles").replaceChildren(...TILES.map(([k, l]) => el("button", {
+    class: `tile t-${k}${fStatus === k ? " sel" : ""}`, "data-k": k, type: "button",
+    onclick: () => { fStatus = fStatus === k ? null : k; render(); }
+  }, el("b", {}, String(sc[k])), el("span", {}, l))));
+
+  const gItems = [["ALL", "الكل"], ...groups.map(g => [g, g]), ...(noGroup ? [["NONE", "بدون فئة"]] : [])];
+  $("gChips").replaceChildren(...gItems.map(([k, l]) => el("button", {
+    class: "chip" + (fGroup === k ? " sel" : ""), "data-v": k, type: "button",
+    onclick: () => { fGroup = k; render(); }
+  }, l)));
+
+  // plan chips: counted with every filter except plan (for influencer statements)
+  const base = rows.filter(r => mQ(r) && mG(r) && mS(r));
+  const pc = { ALL: base.length, NONE: 0 };
+  for (const p of cfg.plans) pc[p.id] = 0;
+  for (const r of base) pc[planKey(r)]++;
+  const pItems = [["ALL", "الكل"], ...cfg.plans.map(p => [p.id, p.label]), ...(noPlan ? [["NONE", "بدون باقة"]] : [])];
+  $("pChips").replaceChildren(...pItems.map(([k, l]) => el("button", {
+    class: "chip" + (fPlan === k ? " sel" : ""), "data-v": k, type: "button",
+    onclick: () => { fPlan = k; render(); }
+  }, l, el("i", {}, String(pc[k])))));
+
+  $("sortSeg").replaceChildren(...[["exp", "الأقرب انتهاءً"], ["new", "الأحدث"]].map(([k, l]) => el("button", {
+    class: sortBy === k ? "sel" : "", "data-v": k, type: "button", onclick: () => { sortBy = k; render(); }
+  }, l)));
+
+  const list = base.filter(mP);
+  const act = r => Math.max(toMs(r.createdAt) ?? -Infinity, toMs(r.renewedAt) ?? -Infinity);
+  if (sortBy === "new") list.sort((a, b) => (act(b) - act(a)) || a.id.localeCompare(b.id));
+  else list.sort((a, b) => {
+    if (a._st !== b._st) return ORDER[a._st] - ORDER[b._st];
+    const ea = parseExp(a.expiresAt) ?? Infinity, eb = parseExp(b.expiresAt) ?? Infinity;
+    return (a._st === "exp" ? eb - ea : ea - eb) || a.id.localeCompare(b.id);   // expired: most recent first
+  });
+
+  $("countLbl").textContent = list.length ? plural(list.length, "كود واحد", "كودان", "أكواد", "كود") : "";
+  $("syncLbl").textContent = loadedAt ? `آخر تحديث ${clock(loadedAt, "ص", "م")}` : "";
+  const L = $("list");
+  if (!list.length) {
+    L.replaceChildren(el("div", { class: "empty" }, rows.length ? "لا توجد أكواد بهذا البحث أو الفلتر." : "لا توجد أكواد بعد. اضغط «+ كود جديد».",
+      rows.length ? el("button", { class: "btn ghost", type: "button", id: "clearBtn", onclick: () => { clearFilters(); render(); } }, "مسح البحث والفلاتر") : null));
+    return;
+  }
+  L.replaceChildren(...list.map(r => card(r, now)));
+}
+
+function clearFilters() { $("search").value = ""; fStatus = null; fGroup = fPlan = "ALL"; }
+function openCode(id) {
+  closeSheet(); clearFilters(); openId = id; render();
+  document.querySelector(".card.open")?.scrollIntoView({ block: "center" });
+}
+// Chat link with the text ready when the contact is a WhatsApp number or Telegram name, otherwise a copy button.
+function sendBtn(r, text, sendLabel, copyLabel, cls) {
+  const h = sendHref(r.contact, text);
+  return h
+    ? el("a", { class: cls, href: h, target: "_blank", rel: "noopener noreferrer", onclick: ev => ev.stopPropagation() }, sendLabel)
+    : el("button", { class: cls, type: "button", onclick: ev => { ev.stopPropagation(); copy(text); } }, copyLabel);
+}
+function contactNode(v) {
+  const t = String(v || "").trim();
+  if (!t) return null;
+  const h = contactHref(t);
+  return h
+    ? el("a", { class: "ct", href: h, target: "_blank", rel: "noopener noreferrer", onclick: ev => ev.stopPropagation() }, t)
+    : el("span", { class: "ct" }, t);
+}
+function card(r, now) {
+  const e = parseExp(r.expiresAt);
+  const [stl, stc] = ST[r._st];
+  const pk = planKey(r);
+  const subs = [];
+  const cr = toMs(r.createdAt), rn = toMs(r.renewedAt), ll = toMs(r.lastLoginAt);
+  if (cr) subs.push(`أُنشئ ${fmtDate(cr)}`);
+  if (rn) subs.push(`جُدّد ${fmtDate(rn)}`);
+  if (ll) subs.push(`آخر دخول ${fmt(ll)}`);
+  if (Number(r.loginCount) > 0) subs.push(`دخل ${plural(Number(r.loginCount), "مرة واحدة", "مرتين", "مرات", "مرة")}`);
+  const rl = recentLogins(r, now);
+  const locked = rl.length >= LOGIN_LIMIT;
+  if (rl.length && !locked) subs.push(`دخول آخر 24 ساعة: ${rl.length} من ${LOGIN_LIMIT}`);
+  const stop = fn => ev => { ev.stopPropagation(); fn(); };
+  const c = el("article", { class: "card" + (r.id === openId ? " open" : ""), "data-code": r.id },
+    el("div", { class: "c-top" }, el("span", { class: "code" }, r.id), el("span", { class: "badge " + stc }, stl)),
+    el("div", { class: "c-name" },
+      el("span", { class: "nm" }, String(r.customerName || r.doctorName || "—")),
+      r.group ? el("span", { class: "tag g" }, String(r.group)) : null,
+      el("span", { class: "tag " + planCls(pk), "data-plan": pk }, pk === "NONE" ? "بدون باقة" : planOf(pk).label),
+      validBonus(r.bonus) ? el("span", { class: "tag bn" }, `+ ${durLabel(r.bonus)}`) : null),
+    contactNode(r.contact),
+    el("div", { class: "c-line" }, e === null ? "بلا تاريخ انتهاء" : `${r._st === "exp" ? "انتهى" : "ينتهي"} ${fmt(e)} · ${rel(e, now)}`),
+    subs.length ? el("div", { class: "c-sub" }, subs.join(" · ")) : null,
+    locked ? el("div", { class: "c-warn" }, `⛔ وصل حد الدخول اليومي (${LOGIN_LIMIT} مرات خلال 24 ساعة) · يفتح ${rel(Math.min(...rl) + DAY, now)}`) : null,
+    el("div", { class: "acts" },
+      contactHref(r.contact || "") ? sendBtn(r, msgFor(r), "إرسال الرسالة", "", "main wide") : null,
+      el("button", { class: contactHref(r.contact || "") ? "wide" : "main wide", type: "button", onclick: stop(() => copy(msgFor(r))) }, "نسخ الرسالة"),
+      canRemind(r) ? sendBtn(r, remindMsg(r, now), "إرسال تذكير بالتجديد", "نسخ تذكير بالتجديد", "wide") : null,
+      el("button", { type: "button", onclick: stop(() => copy(r.id)) }, "نسخ الكود"),
+      el("button", { type: "button", onclick: stop(() => renewSheet(r)) }, "تجديد"),
+      el("button", { type: "button", onclick: stop(() => editSheet(r)) }, "تعديل"),
+      el("button", { type: "button", onclick: stop(() => logoutSheet(r)) }, "إخراج من الجهاز"),
+      rl.length ? el("button", { class: locked ? "hot" : null, type: "button", onclick: stop(() => resetLoginsSheet(r)) }, "تصفير محاولات الدخول") : null,
+      r._st === "exp" ? null
+        : r.active === true
+          ? el("button", { class: "warn", type: "button", onclick: stop(() => toggleSheet(r)) }, "تعطيل")
+          : el("button", { type: "button", onclick: stop(() => toggleSheet(r)) }, "تفعيل")));
+  c.addEventListener("click", () => {
+    const wasOpen = c.classList.contains("open");
+    for (const o of document.querySelectorAll(".card.open")) o.classList.remove("open");
+    if (!wasOpen) c.classList.add("open");
+    openId = wasOpen ? null : r.id;
+    if (!wasOpen) c.scrollIntoView({ block: "nearest" });      // keep its buttons above "+ كود جديد"
+  });
+  return c;
+}
+
+/* ===== sheets ===== */
+let sheetDirty = false, backArmed = false;
+const sheetOpen = () => $("ov").classList.contains("show");
+function openSheet(title, ...kids) {
+  $("sheet").replaceChildren(el("div", { class: "grab" }), el("h2", {}, title), ...kids.flat().filter(k => k !== null && k !== undefined && k !== false));
+  $("sheet").scrollTop = 0;
+  sheetDirty = false;
+  if (!backArmed) { history.pushState({ sd: 1 }, ""); backArmed = true; }   // phone "back" closes the sheet, not the page
+  $("ov").classList.add("show");
+  document.body.classList.add("lock");
+}
+function closeSheet() { $("ov").classList.remove("show"); document.body.classList.remove("lock"); }
+// A tap outside must not throw away what was typed or chosen.
+const softClose = () => { if (sheetDirty) toast("عندك تعديل ما انحفظ. احفظ أو اضغط «إلغاء»."); else closeSheet(); };
+$("ov").addEventListener("click", e => { if (e.target === $("ov")) softClose(); });
+$("sheet").addEventListener("input", () => { sheetDirty = true; });
+$("sheet").addEventListener("click", e => { if (e.target.closest?.(".chip,.dchip")) sheetDirty = true; }, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetOpen()) softClose(); });
+window.addEventListener("popstate", () => { backArmed = false; if (sheetOpen()) closeSheet(); });
+const cancelBtn = (label = "إلغاء", fn = closeSheet) => el("button", { class: "btn ghost", type: "button", onclick: fn }, label);
+const titleWithCode = (t, code) => [t + " ", el("span", { class: "code" }, code)];
+
+function optRow(items, cur, onPick) {
+  const box = el("div", { class: "opts" });
+  const paint = v => { for (const b of box.children) b.classList.toggle("sel", b.dataset.v === v); };
+  for (const [v, l] of items) box.append(el("button", { class: "chip", type: "button", "data-v": v, onclick: () => { paint(v); onPick(v); } }, l));
+  paint(cur);
+  return { node: box, paint };
+}
+function groupPicker(cur) {
+  let g = cur || "";
+  const chips = allGroups().filter(x => x !== "TRIAL");
+  const custom = el("input", { class: "inp ltr", dir: "ltr", maxlength: "20", placeholder: "أو اكتب فئة جديدة", autocomplete: "off" });
+  if (g && !chips.includes(g)) custom.value = g;
+  const row = optRow([...chips.map(x => [x, x]), ["", "بدون فئة"]], custom.value ? null : g, v => { g = v; custom.value = ""; });
+  custom.addEventListener("input", () => row.paint(custom.value.trim() ? null : g));
+  return {
+    node: el("div", {}, row.node, custom),
+    get: () => (custom.value.trim() ? normGroup(custom.value) : g)
+  };
+}
+function bonusPicker(cur, onChange) {
+  let val = validBonus(cur) ? { n: cur.n, u: cur.u } : null;
+  let customOpen = !!val && !BONUS_QUICK.map(bonusKey).includes(bonusKey(val));
+  const row = el("div", { class: "opts" });
+  const num = el("input", { class: "inp num", type: "text", inputmode: "numeric", maxlength: "3", placeholder: "العدد", autocomplete: "off" });
+  let unit = customOpen ? val.u : "d";
+  if (customOpen) num.value = String(val.n);
+  const uRow = optRow([["d", "أيام"], ["m", "أشهر"]], unit, v => { unit = v; readCustom(); });
+  const box = el("div", { class: "addrow", style: "margin-top:8px" }, num, uRow.node);
+  function readCustom() {
+    const raw = normDigits(num.value).trim();
+    const b = { n: /^\d{1,3}$/.test(raw) ? Number(raw) : NaN, u: unit };
+    val = validBonus(b) ? b : null;
+    onChange();
+  }
+  num.addEventListener("input", readCustom);
+  function paint() {
+    const k = bonusKey(val);
+    row.replaceChildren(...BONUS_QUICK.map(b => el("button", {
+      class: "chip" + (!customOpen && bonusKey(b) === k ? " sel" : ""), type: "button", "data-b": bonusKey(b),
+      onclick: () => { customOpen = false; val = b ? { ...b } : null; paint(); onChange(); }
+    }, b ? `+ ${durLabel(b)}` : "بدون")),
+    el("button", { class: "chip" + (customOpen ? " sel" : ""), type: "button", "data-b": "other",
+      onclick: () => { customOpen = true; paint(); readCustom(); setTimeout(() => num.focus(), 30); } }, "أخرى"));
+    box.hidden = !customOpen;
+  }
+  paint();
+  return { node: el("div", {}, row, box), get: () => val, bad: () => customOpen && !val };
+}
+// Plan + duration (+ optional free extra). Durations offered come from the plan's own list (first = default).
+function planPicker(cur, onChange, curBonus) {
+  let plan = planOf(cur) ? cur : null;
+  let dur = plan ? durKey(planOf(plan).durs[0]) : null;
+  const hint = el("div", { class: "note" }, "اختر الباقة أولاً.");
+  const dRow = el("div", { class: "opts" });
+  const custom = el("input", { class: "inp", type: "datetime-local" });
+  custom.addEventListener("input", onChange);
+  const bp = bonusPicker(curBonus, onChange);
+  const bField = field("إضافة مجانية (عرض أو كود معلن)", bp.node);
+  const bonusOn = () => !!plan && !!dur && dur !== "custom" && dur !== PERM;
+  function buildD() {
+    hint.hidden = !!plan;
+    const pd = plan ? planOf(plan).durs : [];
+    const opts = plan ? [...pd.map(d => [durKey(d), durLabel(d)]), ...(isPermPlan(planOf(plan)) ? [] : [["custom", "تاريخ محدد"]])] : [];
+    dRow.replaceChildren(...opts.map(([id, l]) => el("button", {
+      class: "chip" + (dur === id ? " sel" : ""), type: "button", "data-v": id,
+      onclick: () => { dur = id; buildD(); onChange(); }
+    }, l)));
+    custom.hidden = !(plan && dur === "custom");
+    bField.hidden = !bonusOn();
+  }
+  const pRow = optRow(cfg.plans.map(p => [p.id, p.label]), plan, v => {
+    if (plan !== v) { plan = v; dur = durKey(planOf(v).durs[0]); }
+    buildD(); onChange();
+  });
+  buildD();
+  return {
+    pNode: pRow.node,
+    dNode: el("div", {}, hint, dRow, custom),
+    bNode: bField,
+    plan: () => plan,
+    bonus: () => (bonusOn() ? bp.get() : null),
+    bonusBad: () => bonusOn() && bp.bad(),
+    get(base) {
+      if (!plan || !dur) return null;
+      if (dur === PERM) return PERM;
+      if (dur === "custom") return localToMs(custom.value);
+      const d = planOf(plan).durs.find(x => durKey(x) === dur);
+      if (!d) return null;
+      const b = bonusOn() ? bp.get() : null;
+      return b ? addDur(addDur(base, durSpec(d)), durSpec(b)) : addDur(base, durSpec(d));
+    }
+  };
+}
+
+function newSheet() {
+  const name = el("input", { class: "inp", maxlength: "60", placeholder: "مثال: د. أحمد علي", autocomplete: "off" });
+  const contact = el("input", { class: "inp ltr", dir: "ltr", maxlength: "60", placeholder: "@username  /  07xxxxxxxxx", autocomplete: "off" });
+  const gp = groupPicker(cfg.groups[0] || "");
+  const pv = el("div", { class: "preview" });
+  const err = el("div", { class: "err", role: "alert" });
+  const dup = el("div", { class: "warnbox", hidden: true });
+  function checkDup() {
+    const ck = contactKey(contact.value), nk = nameKey(name.value);
+    const byC = ck.length >= 5 ? rows.find(r => r.contact && contactKey(r.contact) === ck) : null;
+    const hit = byC || (nk.length >= 5 ? rows.find(r => nameKey(r.customerName) === nk) : null);
+    dup.hidden = !hit;
+    if (!hit) return;
+    const p = planOf(hit.plan);
+    dup.replaceChildren(`⚠️ عندك كود ${byC ? "بنفس معرّف التواصل" : "بنفس الاسم"}: `, el("bdi", {}, String(hit.customerName || "—")), ` · ${p ? p.label : "بدون باقة"} · ${ST[statusOf(hit, Date.now())][0]}. إذا نفس الزبون، جدّد كوده بدل كود جديد.`,
+      el("button", { class: "linkbtn", type: "button", onclick: () => openCode(hit.id) }, "افتح كوده"));
+  }
+  name.addEventListener("input", checkDup);
+  contact.addEventListener("input", checkDup);
+  const pp = planPicker(null, upd);
+  function upd() {
+    const now = Date.now(), t = pp.get(now);
+    pv.textContent = !pp.plan() ? "اختر الباقة والمدة." : t === PERM ? "⚠️ بلا تاريخ انتهاء: الكود يبقى شغال حتى تعطّله أنت." : t ? `ينتهي: ${fmt(t)} · ${rel(t, now)}` : "اختر التاريخ.";
+  }
+  const save = el("button", { class: "btn teal", type: "button" }, "إنشاء الكود");
+  save.addEventListener("click", async () => {
+    err.textContent = "";
+    const nm = name.value.trim().replace(/\s+/g, " ");
+    if (!nm) { err.textContent = "اكتب اسم الزبون."; name.focus(); return; }
+    if (!pp.plan()) { err.textContent = "اختر الباقة."; return; }
+    if (pp.bonusBad()) { err.textContent = "اكتب مدة الإضافة: أيام من 1 إلى 365 أو أشهر من 1 إلى 12."; return; }
+    const t = pp.get(Date.now());
+    if (t !== PERM && (!t || t <= Date.now())) { err.textContent = "تاريخ الانتهاء غير صحيح أو في الماضي."; return; }
+    busy(save, true, "جارِ الإنشاء…");
+    try {
+      let code = null;
+      for (let i = 0; i < 5 && !code; i++) { const c = genCode(); if (!(await slowNote(getDocFromServer(doc(db, COL, c)))).exists()) code = c; }
+      if (!code) throw new Error("تعذّر توليد كود جديد، حاول مرة ثانية.");
+      const nowIso = new Date().toISOString();
+      const group = gp.get();
+      const data = { active: true, customerName: nm, plan: pp.plan(), expiresAt: t === PERM ? null : toIso(t), periodStart: nowIso, createdAt: nowIso, updatedAt: nowIso };
+      if (group) data.group = group;
+      const bonus = pp.bonus();
+      if (bonus) data.bonus = bonus;
+      const ct = normDigits(contact.value).trim();
+      if (ct) data.contact = ct;
+      await slowNote(setDoc(doc(db, COL, code), data));
+      dataVer++;
+      const r = { id: code, ...data };
+      rows.push(r);
+      openId = code;
+      render();
+      doneSheet(r);
+      rememberGroup(group);
+    } catch (e) { err.textContent = errText(e); busy(save, false, "إنشاء الكود"); }
+  });
+  openSheet("كود جديد",
+    field("اسم الزبون (يظهر له داخل التطبيق)", name),
+    field("واتساب أو تلغرام · اختياري", contact), dup,
+    field("الفئة", gp.node),
+    field("الباقة", pp.pNode),
+    field("المدة", pp.dNode),
+    pp.bNode,
+    pv, err,
+    el("div", { class: "sbtns" }, cancelBtn(), save));
+  upd();
+  setTimeout(() => name.focus(), 60);
+}
+function infoRows(pairs) {
+  return el("div", { class: "preview info" }, pairs.filter(p => p[1]).map(([k, v]) => el("div", {}, el("span", {}, k + ": "), el("bdi", {}, String(v)))));
+}
+function doneSheet(r) {
+  openSheet("تم إنشاء الكود ✓",
+    el("div", { class: "big" }, r.id),
+    infoRows([["الاسم", r.customerName], ["التواصل", r.contact], ["الفئة", r.group], ["الباقة", planOf(r.plan) ? planOf(r.plan).label + (validBonus(r.bonus) ? ` + ${durLabel(r.bonus)} مجاناً` : "") : ""], ["ينتهي", parseExp(r.expiresAt) === null ? "بلا انتهاء" : fmt(parseExp(r.expiresAt))]]),
+    el("div", { class: "sbtns" },
+      el("button", { class: "btn ghost", type: "button", onclick: () => copy(r.id) }, "نسخ الكود"),
+      el("button", { class: contactHref(r.contact || "") ? "btn ghost" : "btn teal", type: "button", onclick: () => copy(msgFor(r)) }, "نسخ الرسالة")),
+    contactHref(r.contact || "") ? el("div", { class: "sbtns" }, sendBtn(r, msgFor(r), "إرسال الرسالة للزبون", "", "btn teal")) : null,
+    el("div", { class: "sbtns" }, el("button", { class: "btn ghost", type: "button", onclick: closeSheet }, "تم")));
+}
+function renewSheet(r) {
+  const cur = parseExp(r.expiresAt);
+  const base = () => Math.max(Date.now(), cur || 0);
+  const pv = el("div", { class: "preview" });
+  const err = el("div", { class: "err", role: "alert" });
+  const pp = planPicker(r.plan, upd, null);     // an old free extra is never repeated by itself
+  function upd() {
+    const t = pp.get(base());
+    const L = [];
+    if (cur) L.push(`الحالي: ${fmt(cur)}`);
+    L.push(!pp.plan() ? "اختر الباقة والمدة." : t === PERM ? "الجديد: بلا تاريخ انتهاء" : t ? `الجديد: ${fmt(t)}` : "اختر التاريخ.");
+    pv.textContent = L.join("\n");
+  }
+  const save = el("button", { class: "btn teal", type: "button" }, "حفظ التجديد");
+  save.addEventListener("click", async () => {
+    err.textContent = "";
+    if (!pp.plan()) { err.textContent = "اختر الباقة."; return; }
+    if (pp.bonusBad()) { err.textContent = "اكتب مدة الإضافة: أيام من 1 إلى 365 أو أشهر من 1 إلى 12."; return; }
+    const t = pp.get(base());
+    if (t !== PERM && (!t || t <= Date.now())) { err.textContent = "تاريخ غير صحيح أو في الماضي."; return; }
+    busy(save, true);
+    const nowIso = new Date().toISOString();
+    const ok = await patch(r, { expiresAt: t === PERM ? null : toIso(t), active: true, plan: pp.plan(), bonus: pp.bonus() || null, periodStart: t === PERM ? nowIso : new Date(base()).toISOString(), renewedAt: nowIso }, "تم التجديد ✓");
+    if (ok) renewedSheet(r); else busy(save, false);
+  });
+  openSheet(titleWithCode("تجديد", r.id),
+    el("div", { class: "note" }, "المدة تُضاف على تاريخ الانتهاء الحالي، أو من الآن إذا كان منتهياً. التجديد يفعّل الكود أيضاً."),
+    validBonus(r.bonus) ? el("div", { class: "note" }, `الاشتراك السابق كان عليه إضافة مجانية (${durLabel(r.bonus)}). ما تتكرر إلا إذا اخترتها.`) : null,
+    field("الباقة", pp.pNode),
+    field("المدة", pp.dNode),
+    pp.bNode,
+    pv, err,
+    el("div", { class: "sbtns" }, cancelBtn(), save));
+  upd();
+}
+function renewedSheet(r) {
+  const t = renewedMsg(r);
+  openSheet(titleWithCode("تم التجديد ✓", r.id),
+    el("div", { class: "preview" }, t),
+    el("div", { class: "sbtns" }, cancelBtn("تم"), sendBtn(r, t, "إرسال للزبون", "نسخ الرسالة", "btn teal")));
+}
+function editSheet(r) {
+  const name = el("input", { class: "inp", maxlength: "60", autocomplete: "off" });
+  name.value = r.customerName || "";
+  const contact = el("input", { class: "inp ltr", dir: "ltr", maxlength: "60", placeholder: "@username  /  07xxxxxxxxx", autocomplete: "off" });
+  contact.value = r.contact || "";
+  const gp = groupPicker(r.group);
+  const err = el("div", { class: "err", role: "alert" });
+  // expiry date, editable directly (Baghdad time)
+  const e0 = parseExp(r.expiresAt);
+  const orig = e0 === null ? "" : toLocalInput(e0);
+  const dateIn = el("input", { class: "inp", type: "datetime-local" });
+  dateIn.value = orig;
+  const dNote = el("div", { class: "note", style: "white-space:pre-line" });
+  let perm = e0 === null;
+  // Start of the current period: saved by this page, else creation date (if never renewed), else unknown -> today.
+  const startMs = toMs(r.periodStart) ?? (r.renewedAt ? null : toMs(r.createdAt));
+  const baseMs = () => startMs ?? Date.now();
+  let plan = planOf(r.plan) ? r.plan : null;
+  let durSel = null;                                   // a duration chip was used -> date recalculated
+  const dRow = el("div", { class: "opts", style: "margin-top:8px" });
+  const bp = bonusPicker(r.bonus, () => {               // changing the extra recalculates with the chosen (or first) duration
+    err.textContent = "";
+    const p = planOf(plan);
+    if (!p || isPermPlan(p)) return;
+    const d = p.durs.find(x => durKey(x) === durSel && x.u !== "x") || p.durs.find(x => x.u !== "x");
+    if (d) pickDur(d);
+  });
+  const bBox = el("div", { style: "margin-top:10px" }, el("div", { class: "note", style: "margin:0 0 6px" }, "إضافة مجانية (عرض أو كود معلن):"), bp.node);
+  function buildDurs() {
+    const p = planOf(plan);
+    const show = !!p && !isPermPlan(p);
+    dRow.hidden = !show;
+    bBox.hidden = !show;
+    dRow.replaceChildren(...(show ? p.durs : []).map(d => el("button", {
+      class: "chip" + (durSel === durKey(d) ? " sel" : ""), type: "button", "data-v": durKey(d),
+      onclick: () => { pickDur(d); }
+    }, durLabel(d))));
+  }
+  function pickDur(d) {
+    err.textContent = "";
+    durSel = durKey(d);
+    if (d.u === "x") perm = true;
+    else {
+      perm = false;
+      const b = bp.get();
+      const t = addDur(baseMs(), durSpec(d));
+      dateIn.value = toLocalInput(b ? addDur(t, durSpec(b)) : t);
+    }
+    buildDurs(); syncPerm();
+  }
+  const pRow = optRow(cfg.plans.map(p => [p.id, p.label]), plan, v => {
+    err.textContent = "";
+    plan = v;
+    const p = planOf(v);
+    if (isPermPlan(p)) { perm = true; durSel = null; buildDurs(); syncPerm(); return; }
+    pickDur(p.durs[0]);                                // choosing a package sets its first duration
+  });
+  function syncPerm() { dateIn.disabled = perm; if (!perm && !dateIn.value && orig) dateIn.value = orig; updD(); }
+  function updD() {
+    if (perm) { dNote.textContent = "بلا تاريخ انتهاء: الكود يبقى شغال حتى تعطّله أنت. لإضافة تاريخ اختر باقة ثانية."; return; }
+    const v = dateIn.value;
+    if (!v) { dNote.textContent = "اكتب تاريخ الانتهاء."; return; }
+    const t = localToMs(v);
+    if (t === null) { dNote.textContent = "تاريخ غير صحيح."; return; }
+    const L = [];
+    if (durSel) L.push((startMs != null ? `محسوب من بداية الاشتراك ${fmtDate(startMs)}` : "محسوب من اليوم، لأن تاريخ بداية هذا الكود غير معروف (عدّله إذا لازم)") + (bp.get() ? ` مع إضافة ${durLabel(bp.get())}.` : "."));
+    if (t < Date.now()) L.push("⚠️ هذا التاريخ في الماضي: الكود يصير منتهي ولا يفتح.");
+    else {
+      if (e0 && t < e0 - 60e3) L.push(`⚠️ أقصر من التاريخ الحالي (${fmt(e0)}).`);
+      L.push(`بتوقيت بغداد · ينتهي ${rel(t, Date.now())}`);
+    }
+    dNote.textContent = L.join("\n");
+  }
+  const manual = () => { err.textContent = ""; if (durSel) { durSel = null; buildDurs(); } updD(); };
+  dateIn.addEventListener("input", manual);
+  dateIn.addEventListener("change", manual);
+  const save = el("button", { class: "btn teal", type: "button" }, "حفظ");
+  save.addEventListener("click", async () => {
+    err.textContent = "";
+    const nm = name.value.trim().replace(/\s+/g, " ");
+    if (!nm) { err.textContent = "اكتب الاسم."; return; }
+    const data = { customerName: nm, contact: normDigits(contact.value).trim() };
+    const g = gp.get();
+    if (g) data.group = g;
+    const remove = !g && r.group ? ["group"] : [];
+    if (plan) data.plan = plan;
+    if (plan && !isPermPlan(planOf(plan))) {
+      if (bp.bad()) { err.textContent = "اكتب مدة الإضافة: أيام من 1 إلى 365 أو أشهر من 1 إلى 12."; return; }
+      data.bonus = bp.get() || null;
+    } else if (plan) data.bonus = null;
+    if (perm) {
+      if (e0 !== null) {
+        data.expiresAt = null;
+        if (r._st === "exp") data.active = true;                       // an expired code made permanent works again
+      }
+    } else if (!dateIn.value) {
+      err.textContent = "اكتب تاريخ الانتهاء."; return;
+    } else if (e0 === null || dateIn.value !== orig) {
+      const t = localToMs(dateIn.value);
+      if (t === null) { err.textContent = "تاريخ غير صحيح."; return; }
+      data.expiresAt = toIso(t);
+      if (t > Date.now() && r._st === "exp") data.active = true;     // an expired code given a future date works again
+      if (durSel && startMs == null) data.periodStart = new Date(baseMs()).toISOString();
+    }
+    busy(save, true);
+    if (await patch(r, data, "تم الحفظ ✓", remove)) { closeSheet(); rememberGroup(g); } else busy(save, false);
+  });
+  openSheet(titleWithCode("تعديل", r.id),
+    field("اسم الزبون (يظهر له داخل التطبيق)", name),
+    field("معرّف التواصل (لا يظهر للزبون)", contact),
+    field("الفئة (لا تظهر للزبون)", gp.node),
+    field("الباقة", pRow.node, dRow, bBox, el("div", { class: "note" }, "اختيار باقة أو مدة أو إضافة يحسب تاريخ الانتهاء من بداية الاشتراك. وتقدر تغيّر التاريخ يدوياً.")),
+    field("تاريخ الانتهاء", dateIn, dNote),
+    err,
+    el("div", { class: "sbtns" }, cancelBtn(), save));
+  buildDurs();
+  syncPerm();
+}
+function confirmSheet(title, text, okLabel, danger, action) {
+  const ok = el("button", { class: "btn " + (danger ? "danger" : "pri"), type: "button" }, okLabel);
+  ok.addEventListener("click", async () => { busy(ok, true); if (await action()) closeSheet(); else busy(ok, false); });
+  openSheet(title, el("div", { class: "preview" }, text), el("div", { class: "sbtns" }, cancelBtn(), ok));
+}
+function toggleSheet(r) {
+  const who = r.customerName || "الزبون";
+  if (r.active === true)
+    confirmSheet(titleWithCode("تعطيل", r.id), `سيتوقف الكود عند ${who} ويُسجَّل خروجه خلال دقيقتين تقريباً. تقدر تفعّله مرة ثانية بأي وقت.`, "تعطيل", true,
+      () => patch(r, { active: false, sessionId: null }, "تم التعطيل"));
+  else
+    confirmSheet(titleWithCode("تفعيل", r.id), `سيعمل الكود عند ${who} من جديد حتى تاريخ انتهائه.`, "تفعيل", false,
+      () => patch(r, { active: true }, "تم التفعيل ✓"));
+}
+function resetLoginsSheet(r) {
+  confirmSheet("تصفير محاولات الدخول", `يرجع عدد مرات دخول ${r.customerName || "الزبون"} خلال آخر 24 ساعة إلى صفر، فيقدر يدخل فوراً. استعمله إذا قفل عليه الدخول بسبب الحد اليومي (${LOGIN_LIMIT} مرات).`, "تصفير", false,
+    () => patch(r, { recentLogins: [] }, "تم التصفير ✓"));
+}
+function logoutSheet(r) {
+  confirmSheet("إخراج من الجهاز", `يُسجَّل خروج ${r.customerName || "الزبون"} من جهازه الحالي خلال دقيقتين تقريباً، ويقدر يدخل مرة ثانية بنفس الكود على أي جهاز. استعمله إذا غيّر جهازه أو طلب ذلك.`, "إخراج", false,
+    () => patch(r, { sessionId: null }, "تم الإخراج ✓"));
+}
+
+/* ===== settings: groups & plans ===== */
+// Delete needs two taps; a reason string from precheck blocks it.
+function delButton(precheck, action, setErr) {
+  const b = el("button", { class: "mbtn del", type: "button" }, "حذف");
+  let t = null;
+  b.addEventListener("click", async ev => {
+    ev.stopPropagation();
+    setErr("");
+    const why = precheck();
+    if (why) { setErr(why); return; }
+    if (!t) {
+      b.classList.add("armed"); b.textContent = "تأكيد الحذف";
+      t = setTimeout(() => { t = null; b.classList.remove("armed"); b.textContent = "حذف"; }, 4000);
+      return;
+    }
+    clearTimeout(t); t = null; b.disabled = true;
+    await action();
+  });
+  return b;
+}
+function settingsSheet() {
+  openSheet("الإعدادات",
+    rulesWarn(),
+    el("button", { class: "rowbtn", type: "button", "data-go": "groups", onclick: groupsSheet }, el("span", {}, "الفئات"), el("i", {}, `${allGroups().length} ‹`)),
+    el("button", { class: "rowbtn", type: "button", "data-go": "plans", onclick: plansSheet }, el("span", {}, "الباقات"), el("i", {}, `${cfg.plans.length} ‹`)),
+    infoRows([["الحساب", auth.currentUser?.email || ""], ["عدد الأكواد", String(rows.length)], ["نسخة الصفحة", VERSION]]),
+    el("div", { class: "sbtns" }, cancelBtn("إغلاق"), el("button", { class: "btn danger", type: "button", id: "logoutBtn", onclick: () => signOut(auth) }, "تسجيل الخروج")));
+}
+function groupsSheet() {
+  const err = el("div", { class: "err", role: "alert" });
+  const setErr = t => { err.textContent = t; };
+  const list = el("div", { class: "mlist" });
+  const used = g => rows.filter(r => r.group === g).length;
+  function paint() {
+    const gs = allGroups();
+    list.replaceChildren(...gs.map(g => el("div", { class: "mrow", "data-g": g },
+      el("div", { class: "minfo" }, el("bdi", { class: "mname" }, g), el("span", { class: "msub" }, codesTxt(used(g)))),
+      delButton(() => (used(g) ? `ما يمكن حذف ${g} لأن عليها ${codesTxt(used(g))}. غيّر فئتهم من «تعديل» أولاً.` : null),
+        async () => { await saveCfg({ ...cfg, groups: cfg.groups.filter(x => x !== g) }, "تم حذف الفئة"); paint(); }, setErr))));
+    if (!gs.length) list.append(el("div", { class: "note" }, "لا توجد فئات."));
+  }
+  const inp = el("input", { class: "inp ltr", dir: "ltr", maxlength: "20", placeholder: "اسم الفئة الجديدة", autocomplete: "off" });
+  const add = el("button", { class: "btn teal", type: "button" }, "إضافة");
+  add.addEventListener("click", async () => {
+    setErr("");
+    const g = normGroup(inp.value);
+    if (!g) { setErr("اكتب اسم الفئة."); return; }
+    if (allGroups().includes(g)) { setErr("هذه الفئة موجودة."); return; }
+    busy(add, true);
+    if (await saveCfg({ ...cfg, groups: [...cfg.groups, g] }, "تمت إضافة الفئة ✓")) { inp.value = ""; sheetDirty = false; paint(); }
+    busy(add, false);
+  });
+  openSheet("الفئات",
+    rulesWarn(),
+    el("div", { class: "note" }, "الفئة تعني مصدر الزبون: أنت، فارماكون، أو مؤثر. لا تظهر للزبون."),
+    list,
+    field("إضافة فئة", el("div", { class: "addrow" }, inp, add)),
+    err,
+    el("div", { class: "sbtns" }, cancelBtn("رجوع", settingsSheet)));
+  paint();
+}
+function plansSheet() {
+  const err = el("div", { class: "err", role: "alert" });
+  const setErr = t => { err.textContent = t; };
+  const list = el("div", { class: "mlist" });
+  const used = id => rows.filter(r => r.plan === id).length;
+  function paint() {
+    list.replaceChildren(...cfg.plans.map(p => el("div", { class: "mrow", "data-p": p.id },
+      el("div", { class: "minfo" },
+        el("span", { class: "tag " + planCls(p.id) }, p.label),
+        el("span", { class: "msub" }, `${p.durs.map(durLabel).join(" · ")} — ${codesTxt(used(p.id))}`)),
+      el("button", { class: "mbtn", type: "button", onclick: () => planEditSheet(p) }, "تعديل"),
+      delButton(() => (used(p.id) ? `ما يمكن حذف «${p.label}» لأن عليها ${codesTxt(used(p.id))}. تقدر تغيّر اسمها أو مددها من «تعديل».`
+        : cfg.plans.length <= 1 ? "لازم تبقى باقة واحدة على الأقل." : null),
+        async () => { await saveCfg({ ...cfg, plans: cfg.plans.filter(x => x.id !== p.id) }, "تم حذف الباقة"); paint(); }, setErr))));
+  }
+  openSheet("الباقات",
+    rulesWarn(),
+    el("div", { class: "note" }, "اسم الباقة يظهر للزبون في رسالة الكود. تغيير الاسم أو المدد لا يغيّر تواريخ الأكواد الموجودة."),
+    list,
+    el("button", { class: "btn teal", type: "button", id: "addPlanBtn", style: "width:100%;margin-top:12px", onclick: () => planEditSheet(null) }, "+ باقة جديدة"),
+    err,
+    el("div", { class: "sbtns" }, cancelBtn("رجوع", settingsSheet)));
+  paint();
+}
+function planEditSheet(p) {
+  const isNew = !p;
+  const durs = p ? clone(p.durs) : [];
+  const name = el("input", { class: "inp", maxlength: "30", placeholder: "مثال: 3 أشهر", autocomplete: "off" });
+  name.value = p?.label || "";
+  const box = el("div", { class: "opts" });
+  const err = el("div", { class: "err", role: "alert" });
+  function paintD() {
+    box.replaceChildren(...durs.map((d, i) => el("span", { class: "dchip" + (i === 0 ? " def" : ""), "data-d": durKey(d) },
+      el("button", { class: "dl", type: "button", onclick: () => { durs.unshift(...durs.splice(i, 1)); paintD(); } }, durLabel(d) + (i === 0 ? " · الافتراضية" : "")),
+      el("button", { class: "dx", type: "button", "aria-label": "حذف " + durLabel(d), onclick: () => { durs.splice(i, 1); paintD(); } }, "×"))));
+    if (!durs.length) box.append(el("div", { class: "note" }, "لم تُضف أي مدة بعد."));
+  }
+  const num = el("input", { class: "inp num", type: "text", inputmode: "numeric", maxlength: "3", placeholder: "العدد", autocomplete: "off" });
+  let unit = "m";
+  const uRow = optRow([["d", "أيام"], ["m", "أشهر"], ["x", "بلا انتهاء"]], unit, v => { unit = v; num.hidden = v === "x"; });
+  const addD = el("button", { class: "btn ghost", type: "button" }, "إضافة المدة");
+  addD.addEventListener("click", () => {
+    err.textContent = "";
+    if (unit === "x") {
+      if (durs.some(x => x.u === "x")) { err.textContent = "هذه المدة موجودة."; return; }
+      durs.push({ n: 0, u: "x" }); paintD(); return;
+    }
+    const raw = normDigits(num.value).trim();
+    const n = /^\d{1,3}$/.test(raw) ? Number(raw) : NaN;
+    const max = unit === "d" ? 365 : 36;
+    if (!(n >= 1 && n <= max)) { err.textContent = unit === "d" ? "عدد الأيام من 1 إلى 365." : "عدد الأشهر من 1 إلى 36."; return; }
+    if (durs.some(x => x.n === n && x.u === unit)) { err.textContent = "هذه المدة موجودة."; return; }
+    durs.push({ n, u: unit });
+    num.value = "";
+    paintD();
+  });
+  const save = el("button", { class: "btn teal", type: "button" }, isNew ? "إضافة الباقة" : "حفظ");
+  save.addEventListener("click", async () => {
+    err.textContent = "";
+    const label = name.value.trim().replace(/\s+/g, " ");
+    if (!label) { err.textContent = "اكتب اسم الباقة."; return; }
+    if (cfg.plans.some(x => x.label === label && x.id !== p?.id)) { err.textContent = "توجد باقة بنفس الاسم."; return; }
+    if (!durs.length) { err.textContent = "أضف مدة واحدة على الأقل."; return; }
+    const plan = { id: p?.id || ("P" + Date.now().toString(36).toUpperCase()), label, durs };
+    const plans = isNew ? [...cfg.plans, plan] : cfg.plans.map(x => (x.id === plan.id ? plan : x));
+    busy(save, true);
+    if (await saveCfg({ ...cfg, plans }, isNew ? "تمت إضافة الباقة ✓" : "تم الحفظ ✓")) plansSheet(); else busy(save, false);
+  });
+  openSheet(isNew ? "باقة جديدة" : "تعديل الباقة",
+    rulesWarn(),
+    field("اسم الباقة (يظهر في رسالة الزبون)", name),
+    field("المدد", box, el("div", { class: "note" }, "الأولى هي التي تنختار تلقائياً. اضغط أي مدة حتى تصير الأولى، و× لحذفها.")),
+    field("إضافة مدة", el("div", { class: "addrow" }, num, uRow.node, addD)),
+    err,
+    el("div", { class: "sbtns" }, cancelBtn("رجوع", plansSheet), save));
+  paintD();
+}
+
+/* ===== auth ===== */
+async function login() {
+  $("loginErr").textContent = "";
+  const prov = new GoogleAuthProvider();
+  prov.setCustomParameters({ prompt: "select_account" });
+  try { await signInWithPopup(auth, prov); }
+  catch (e) {
+    const c = String(e?.code || "");
+    if (c.includes("popup-blocked") || c.includes("operation-not-supported")) {
+      try { await signInWithRedirect(auth, prov); } catch (e2) { $("loginErr").textContent = errText(e2); }
+    } else if (!c.includes("popup-closed") && !c.includes("cancelled-popup")) {
+      $("loginErr").textContent = c.includes("unauthorized-domain") ? "هذا الموقع غير مضاف في Authorized domains داخل Firebase." : errText(e);
+    }
+  }
+}
+function boot() {
+  const app = initializeApp(FIREBASE);
+  auth = getAuth(app);
+  db = getFirestore(app, DB_ID);
+  getRedirectResult(auth).catch(e => { $("loginErr").textContent = errText(e); });
+  onAuthStateChanged(auth, u => {
+    $("who").textContent = u?.email || "إدارة الأكواد";
+    closeSheet();
+    loadSeq++; loadedAt = 0; rows = []; cfg = clone(DEFAULT_CFG); cfgReady = false; cfgWritable = true;
+    if (u) load(); else show("vLogin");
+  });
+  $("loginBtn").onclick = login;
+  $("deniedOut").onclick = () => signOut(auth);
+  $("reloadBtn").onclick = () => load();
+  $("retryBtn").onclick = () => load();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && auth.currentUser && loadedAt && Date.now() - loadedAt > STALE && !sheetOpen()) load(true);
+  });
+  $("setBtn").onclick = settingsSheet;
+  $("gEdit").onclick = groupsSheet;
+  $("pEdit").onclick = plansSheet;
+  $("newBtn").onclick = newSheet;
+  $("search").addEventListener("input", render);
+}
+boot();
+</script>
+</body>
+</html>
